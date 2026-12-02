@@ -5,6 +5,7 @@ import type { Events } from '../events';
 import type { ClipboardMenu } from './clipboard-menu';
 import { ColorPanel } from './color-panel';
 import { i18n } from './localization';
+import { ObjectPanel } from './object-panel';
 import { SplatList } from './splat-list';
 import sceneImportSvg from './svg/import.svg';
 import sceneNewSvg from './svg/new.svg';
@@ -102,6 +103,8 @@ class ScenePanel extends Container {
         this.append(splatListContainer);
         this.append(new Transform(events, clipboardMenu));
         this.append(new ColorPanel(events, clipboardMenu));
+        // SGD3DGS: object list driven by scene.json + object_id.npy
+        this.append(new ObjectPanel(events));
     }
 }
 
