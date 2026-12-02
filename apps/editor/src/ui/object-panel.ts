@@ -7,7 +7,6 @@ import { Button, Container, Label } from '@playcanvas/pcui';
 
 import type { Events } from '../events';
 import { PermutedChunkSource } from '../io';
-import { readUint16Npy } from '../sgd3dgs/npy';
 import type { Splat } from '../splat';
 
 // the subset of a schema-0.1 manifest object this panel needs
@@ -161,25 +160,6 @@ class ObjectPanel extends Container {
             try {
                 // read and parse the manifest JSON
                 const manifest = JSON.parse(await jsonFile.text());
-
-                // read the label file's raw bytes and parse them into a Uint16Array
-                const parsed = readUint16Npy(await npyFile.arrayBuffer());
-
-                // the manifest records how many labels it expects; check the file agrees
-                if (manifest.labels?.gaussian_count !== parsed.length) {
-                    throw new Error(
-                        `manifest expects ${manifest.labels?.gaussian_count} labels, file has ${parsed.length}`
-                    );
-                }
-
-                // keep the labels for later clicks
-                labels = parsed;
-
-                // build one button per manifest object
-                showObjects(manifest.objects ?? []);
-
-                // show which method produced the labels (week-2 stretch goal)
-                status.text = `${manifest.objects?.length ?? 0} objects · labels by ${manifest.labels?.method ?? 'unknown'}`;
             } catch (err) {
                 // invalid JSON, wrong dtype, wrong count, etc.
                 status.text = `Load failed: ${(err as Error).message}`;
