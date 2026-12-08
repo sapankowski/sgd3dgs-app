@@ -6,7 +6,7 @@ import type { GradeParams } from './color-grade';
 import type { CommandContext } from './command-queue';
 import type { IntersectOptions } from './data-processor/intersect';
 import type { EditHistory } from './edit-history';
-import { SelectOp, SetLocalFrameOp } from './edit-ops';
+import { SelectObjectOp, SelectOp, SetLocalFrameOp } from './edit-ops';
 import { intersectSelect, PUBLIC_OP } from './editor-api';
 import type { EditorAPI, ScreenRect } from './editor-api';
 import { EditorError } from './editor-command';
@@ -15,6 +15,7 @@ import type { Element } from './element';
 import { ElementType } from './element';
 import type { Events } from './events';
 import type { GridPlane } from './infinite-grid';
+import { pickWeight, voteWinner } from './pick-vote';
 import type { Scene } from './scene';
 import { runSelectionGesture } from './selection-gesture';
 import { packRegion, emptyRegion, rectRegion } from './selection-rectangle';
@@ -892,6 +893,95 @@ const registerEditorEvents = (events: Events, editHistory: EditHistory, scene: S
                         );
                         await ctx.apply(new SelectOp(splat, op, new Uint32Array([ids[0]])));
                     }
+                }
+            }
+        });
+    });
+
+    // SGD3DGS click-to-object selection: read the id buffer around the cursor (a single
+    // pixel, or a small weighted vote when the object panel asks for one, see
+    // pick-vote.ts), ask the object panel ('objects.idOf') which selectable object each
+    // pixel's Gaussian belongs to, and ask it ('objects.pick') for the instances of
+    // every Gaussian sharing the winning object_id, which become the selection. A click
+    // with no object under it, or with no labels loaded, clears the selection.
+    // Runs entirely in the browser; undoable like every other selection op.
+    events.function('select.object', (point: { x: number; y: number }) => {
+        const nx = Math.max(0, Math.min(1, point.x));
+        const ny = Math.max(0, Math.min(1, point.y));
+        const radius = (events.invoke('objects.pickRadius') as number | undefined) ?? 0;
+
+        return runSelectionGesture(scene.commandQueue, {
+            snapshot: gestureSnapshot,
+            run: async ({ frame, footprint, splats }, ctx) => {
+                const { width, height } = frame.target;
+                if (!width || !height) {
+                    return;
+                }
+
+                // the clicked pixel and the window of pixels around it, clipped to the target
+                const cx = Math.min(width - 1, Math.floor(nx * width));
+                const cy = Math.min(height - 1, Math.floor(ny * height));
+                const x0 = Math.max(0, cx - radius);
+                const y0 = Math.max(0, cy - radius);
+                const x1 = Math.min(width, cx + radius + 1);
+                const y1 = Math.min(height, cy + radius + 1);
+
+                for (const splat of splats) {
+                    if (!splat.scene) continue;
+
+                    // offsets keep the requested rectangle inside whole pixels, so exactly (x1 - x0) x (y1 - y0) are read
+                    const pick = await scene.camera.pickIds(
+                        ctx,
+                        frame,
+                        splat,
+                        'set',
+                        footprint,
+                        (x0 + 0.25) / width,
+                        (y0 + 0.25) / height,
+                        (x1 - x0 - 0.5) / width,
+                        (y1 - y0 - 0.5) / height
+                    );
+
+                    const isInstance = (id: number | undefined) =>
+                        id !== undefined && id !== 0xffffffff && id < splat.instances.count;
+
+                    const candidates: number[] = [];
+                    const weights: number[] = [];
+                    pick.ids.forEach((id, k) => {
+                        const dx = pick.x + (k % pick.width) - cx;
+                        const dy = pick.y + Math.floor(k / pick.width) - cy;
+                        const object = isInstance(id)
+                            ? (events.invoke('objects.idOf', splat, id) as number | null)
+                            : null;
+                        candidates.push(object ?? -1);
+                        weights.push(pickWeight(dx, dy));
+                    });
+
+                    // with no winner the clicked pixel stands in, so the panel can report what was under the cursor
+                    const winner = voteWinner(candidates, weights);
+                    const instance = winner
+                        ? pick.ids[winner.index]
+                        : pick.ids[(cy - pick.y) * pick.width + (cx - pick.x)];
+
+                    // ascending instance indices of the clicked object, or null to clear
+                    const object = isInstance(instance)
+                        ? (events.invoke('objects.pick', splat, instance) as Uint32Array | null)
+                        : null;
+
+                    if (!object && splat.numSelected === 0) {
+                        // nothing to clear: don't push a no-op onto the undo stack
+                        continue;
+                    }
+
+                    // built here, inside the command slot, so it records the flags as they are now
+                    const op = new SelectObjectOp(splat, object ?? new Uint32Array(0), 'set');
+                    if (op.toSelect.empty && op.toDeselect.empty) {
+                        // the clicked object is already exactly the selection
+                        op.destroy();
+                        continue;
+                    }
+
+                    await ctx.apply(op);
                 }
             }
         });

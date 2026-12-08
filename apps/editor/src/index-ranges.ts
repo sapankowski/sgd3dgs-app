@@ -63,6 +63,24 @@ class IndexRanges {
         return new IndexRanges(new Uint32Array(ranges));
     }
 
+    /**
+     * Build ranges from strictly increasing indices. O(indices.length), unlike fromPredicate
+     * which scans the whole domain, so cost follows the selection size rather than the scene.
+     */
+    static fromSortedIndices(indices: ArrayLike<number>) {
+        const ranges: number[] = [];
+        const n = indices.length;
+        let i = 0;
+        while (i < n) {
+            const start = indices[i];
+            let end = i + 1;
+            while (end < n && indices[end] === indices[end - 1] + 1) end++;
+            emit(ranges, start, end - i);
+            i = end;
+        }
+        return new IndexRanges(new Uint32Array(ranges));
+    }
+
     /** Whether there are no indices. */
     get empty() {
         return this.data.length === 0;

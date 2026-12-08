@@ -28,6 +28,7 @@ import { FloodSelection } from './tools/flood-selection';
 import { LassoSelection } from './tools/lasso-selection';
 import { MeasureTool } from './tools/measure-tool';
 import { MoveTool } from './tools/move-tool';
+import { ObjectClickSelection } from './tools/object-click-selection';
 import { OrientTool } from './tools/orient-tool';
 import { PolygonSelection } from './tools/polygon-selection';
 import { RectSelection } from './tools/rect-selection';
@@ -267,6 +268,7 @@ const main = async () => {
         'eyedropperSelection',
         new EyedropperSelection(events, editorUI.toolsContainer.dom, editorUI.canvasContainer)
     );
+    toolManager.register('objectSelection', new ObjectClickSelection(events, editorUI.toolsContainer.dom));
     toolManager.register('move', new MoveTool(events, scene));
     toolManager.register('rotate', new RotateTool(events, scene));
     toolManager.register('scale', new ScaleTool(events, scene));

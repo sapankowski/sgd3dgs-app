@@ -53,8 +53,9 @@ Data comes from Chrome's Frame Rendering Stats. For stricter per-frame timing, s
 
 ## 4. Unfinished Tests
 
-- **SH/lighting artifacts**: `Apartment.ply` is degree-0 SH, so view-dependent artifacts cannot be observed. A degree-3 SH scene with `f_rest_0..44` is needed.
+None. The SH/lighting test was run on the degree-3 LERF-Mask ramen scene; see `docs/week2/position2_report.md`, section 8. Result: the editor evaluates SH in the object's local frame, so view-dependent colour rotates with the object, identically for the layer (entity) and selection (palette) transform paths, and undo restores it exactly. SH contributes about 11/255 on average (up to 114) in the bowl region.
 
 ## 5. Concrete Risks
 
-**Risk: None**
+1. **SH is baked into the object.** Rotating a glossy object shifts its highlights with it, not with the room; the difference from a world-fixed convention is already about 6/255 on average at 15 degrees and 26/255 at 90 degrees on the bowl. It is a policy, not a bug, and must be documented for the MVP.
+2. **The pivot does not follow the selection.** `placePivot` runs on every selection change (`transform-handler.ts:51`, `splats-transform-handler.ts:78`) but always places the pivot at the layer's own frame (`getPivot`, `splat.ts:434`), not at the selection's centre, so rotating a selected object turns it about the layer origin unless the local frame is first set to the object's centre.

@@ -1,0 +1,5536 @@
+{
+  "date": "2026-12-08T17:56:58.387Z",
+  "scene": "lerf-mask-ramen",
+  "labels": "labels_exploratory.npy",
+  "labelMethod": "gaussian-grouping-classifier-argmax (exploratory)",
+  "gaussians": 1266122,
+  "machine": {
+    "cpu": "Intel(R) Core(TM) Ultra 7 270K Plus",
+    "memoryGiB": 31,
+    "platform": "Windows_NT 10.0.26300",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "gpu": {
+      "vendor": "nvidia",
+      "architecture": "blackwell",
+      "device": "",
+      "description": ""
+    }
+  },
+  "viewport": {
+    "width": 1264,
+    "height": 716
+  },
+  "poses": {
+    "closeup": {
+      "position": [
+        -2.0235,
+        -0.3782,
+        2.1452
+      ],
+      "target": [
+        0.445,
+        -1.675,
+        2.0547
+      ],
+      "fov": 85
+    },
+    "overview": {
+      "position": [
+        -2.6736447784253263,
+        0.39988000000000024,
+        -0.3731307078543271
+      ],
+      "target": [
+        0.445,
+        -1.675,
+        2.0547
+      ],
+      "fov": 85
+    }
+  },
+  "objects": [
+    {
+      "object_id": 1,
+      "name": "label_1",
+      "gaussians": 222962,
+      "visiblePixels": {
+        "closeup": 184138,
+        "overview": 335262
+      }
+    },
+    {
+      "object_id": 15,
+      "name": "label_15",
+      "gaussians": 21000,
+      "visiblePixels": {
+        "closeup": 6462,
+        "overview": 9531
+      }
+    },
+    {
+      "object_id": 27,
+      "name": "label_27",
+      "gaussians": 27007,
+      "visiblePixels": {
+        "closeup": 277,
+        "overview": 1839
+      }
+    },
+    {
+      "object_id": 29,
+      "name": "label_29",
+      "gaussians": 35810,
+      "visiblePixels": {
+        "closeup": 38279,
+        "overview": 70314
+      }
+    },
+    {
+      "object_id": 99,
+      "name": "label_99",
+      "gaussians": 81081,
+      "visiblePixels": {
+        "closeup": 29123,
+        "overview": 33143
+      }
+    },
+    {
+      "object_id": 108,
+      "name": "yellow_bowl",
+      "gaussians": 61547,
+      "visiblePixels": {
+        "closeup": 265507,
+        "overview": 89406
+      }
+    },
+    {
+      "object_id": 113,
+      "name": "label_113",
+      "gaussians": 21054,
+      "visiblePixels": {
+        "closeup": 71390,
+        "overview": 42784
+      }
+    },
+    {
+      "object_id": 119,
+      "name": "label_119",
+      "gaussians": 23330,
+      "visiblePixels": {
+        "closeup": 745,
+        "overview": 22898
+      }
+    },
+    {
+      "object_id": 129,
+      "name": "label_129",
+      "gaussians": 38826,
+      "visiblePixels": {
+        "closeup": 17466,
+        "overview": 24981
+      }
+    },
+    {
+      "object_id": 176,
+      "name": "label_176",
+      "gaussians": 57299,
+      "visiblePixels": {
+        "closeup": 60810,
+        "overview": 98097
+      }
+    },
+    {
+      "object_id": 180,
+      "name": "label_180",
+      "gaussians": 24305,
+      "visiblePixels": {
+        "closeup": 0,
+        "overview": 110
+      }
+    },
+    {
+      "object_id": 196,
+      "name": "label_196",
+      "gaussians": 29759,
+      "visiblePixels": {
+        "closeup": 35698,
+        "overview": 25097
+      }
+    }
+  ],
+  "easyClickSetup": {
+    "minDepthPx": 10,
+    "objectsWithoutEasyPoint": [
+      27,
+      180
+    ],
+    "points": [
+      {
+        "n": 1,
+        "pose": "closeup",
+        "x": 478,
+        "y": 189,
+        "depthPx": 26,
+        "expected": 15
+      },
+      {
+        "n": 2,
+        "pose": "closeup",
+        "x": 854,
+        "y": 502,
+        "depthPx": 122,
+        "expected": 108
+      },
+      {
+        "n": 3,
+        "pose": "closeup",
+        "x": 719,
+        "y": 176,
+        "depthPx": 79,
+        "expected": 113
+      },
+      {
+        "n": 4,
+        "pose": "closeup",
+        "x": 345,
+        "y": 623,
+        "depthPx": 39,
+        "expected": 196
+      },
+      {
+        "n": 5,
+        "pose": "closeup",
+        "x": 1160,
+        "y": 181,
+        "depthPx": 103,
+        "expected": 1
+      },
+      {
+        "n": 6,
+        "pose": "closeup",
+        "x": 498,
+        "y": 579,
+        "depthPx": 97,
+        "expected": 108
+      },
+      {
+        "n": 7,
+        "pose": "closeup",
+        "x": 414,
+        "y": 339,
+        "depthPx": 65,
+        "expected": 176
+      },
+      {
+        "n": 8,
+        "pose": "closeup",
+        "x": 512,
+        "y": 131,
+        "depthPx": 27,
+        "expected": 29
+      },
+      {
+        "n": 9,
+        "pose": "closeup",
+        "x": 350,
+        "y": 550,
+        "depthPx": 19,
+        "expected": 99
+      },
+      {
+        "n": 10,
+        "pose": "overview",
+        "x": 1125,
+        "y": 184,
+        "depthPx": 138,
+        "expected": 1
+      },
+      {
+        "n": 11,
+        "pose": "overview",
+        "x": 396,
+        "y": 189,
+        "depthPx": 29,
+        "expected": 29
+      },
+      {
+        "n": 12,
+        "pose": "overview",
+        "x": 1119,
+        "y": 532,
+        "depthPx": 44,
+        "expected": 99
+      },
+      {
+        "n": 13,
+        "pose": "overview",
+        "x": 879,
+        "y": 602,
+        "depthPx": 19,
+        "expected": 119
+      },
+      {
+        "n": 14,
+        "pose": "overview",
+        "x": 536,
+        "y": 146,
+        "depthPx": 13,
+        "expected": 129
+      },
+      {
+        "n": 15,
+        "pose": "overview",
+        "x": 358,
+        "y": 506,
+        "depthPx": 74,
+        "expected": 176
+      },
+      {
+        "n": 16,
+        "pose": "overview",
+        "x": 1015,
+        "y": 287,
+        "depthPx": 110,
+        "expected": 1
+      },
+      {
+        "n": 17,
+        "pose": "overview",
+        "x": 571,
+        "y": 515,
+        "depthPx": 51,
+        "expected": 108
+      },
+      {
+        "n": 18,
+        "pose": "overview",
+        "x": 637,
+        "y": 214,
+        "depthPx": 35,
+        "expected": 113
+      },
+      {
+        "n": 19,
+        "pose": "overview",
+        "x": 490,
+        "y": 578,
+        "depthPx": 16,
+        "expected": 176
+      },
+      {
+        "n": 20,
+        "pose": "overview",
+        "x": 373,
+        "y": 639,
+        "depthPx": 15,
+        "expected": 196
+      }
+    ]
+  },
+  "modes": {
+    "single": {
+      "pickMode": "single",
+      "easy": {
+        "count": 20,
+        "passed": 10,
+        "clicks": [
+          {
+            "n": 1,
+            "pose": "closeup",
+            "x": 478,
+            "y": 189,
+            "depth": 26,
+            "expected": 15,
+            "actual": 15,
+            "unlistedLabel": null,
+            "selected": 21000,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 35.70000000298023,
+              "toFrame": 38.70000000298023
+            }
+          },
+          {
+            "n": 2,
+            "pose": "closeup",
+            "x": 854,
+            "y": 502,
+            "depth": 122,
+            "expected": 108,
+            "actual": 108,
+            "unlistedLabel": null,
+            "selected": 61547,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 13.199999995529652,
+              "toFrame": 15.799999997019768
+            }
+          },
+          {
+            "n": 3,
+            "pose": "closeup",
+            "x": 719,
+            "y": 176,
+            "depth": 79,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "selected": 0,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 13.5,
+              "toFrame": 15.899999998509884
+            }
+          },
+          {
+            "n": 4,
+            "pose": "closeup",
+            "x": 345,
+            "y": 623,
+            "depth": 39,
+            "expected": 196,
+            "actual": 196,
+            "unlistedLabel": null,
+            "selected": 29759,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 6.299999997019768,
+              "toFrame": 7.699999995529652
+            }
+          },
+          {
+            "n": 5,
+            "pose": "closeup",
+            "x": 1160,
+            "y": 181,
+            "depth": 103,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "selected": 0,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 13.699999995529652,
+              "toFrame": 16
+            }
+          },
+          {
+            "n": 6,
+            "pose": "closeup",
+            "x": 498,
+            "y": 579,
+            "depth": 97,
+            "expected": 108,
+            "actual": 108,
+            "unlistedLabel": null,
+            "selected": 61547,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 6.600000001490116,
+              "toFrame": 9.200000002980232
+            }
+          },
+          {
+            "n": 7,
+            "pose": "closeup",
+            "x": 414,
+            "y": 339,
+            "depth": 65,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 26,
+            "selected": 0,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 12.299999997019768,
+              "toFrame": 14.199999995529652
+            }
+          },
+          {
+            "n": 8,
+            "pose": "closeup",
+            "x": 512,
+            "y": 131,
+            "depth": 27,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 12,
+            "selected": 0,
+            "matchesFile": null,
+            "pass": false,
+            "latency": null
+          },
+          {
+            "n": 9,
+            "pose": "closeup",
+            "x": 350,
+            "y": 550,
+            "depth": 19,
+            "expected": 99,
+            "actual": null,
+            "unlistedLabel": 55,
+            "selected": 0,
+            "matchesFile": null,
+            "pass": false,
+            "latency": null
+          },
+          {
+            "n": 10,
+            "pose": "overview",
+            "x": 1125,
+            "y": 184,
+            "depth": 138,
+            "expected": 1,
+            "actual": 1,
+            "unlistedLabel": null,
+            "selected": 222962,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 9.700000002980232,
+              "toFrame": 12.399999998509884
+            }
+          },
+          {
+            "n": 11,
+            "pose": "overview",
+            "x": 396,
+            "y": 189,
+            "depth": 29,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "selected": 0,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 14.299999997019768,
+              "toFrame": 16
+            }
+          },
+          {
+            "n": 12,
+            "pose": "overview",
+            "x": 1119,
+            "y": 532,
+            "depth": 44,
+            "expected": 99,
+            "actual": 99,
+            "unlistedLabel": null,
+            "selected": 81081,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 7.399999998509884,
+              "toFrame": 9.100000001490116
+            }
+          },
+          {
+            "n": 13,
+            "pose": "overview",
+            "x": 879,
+            "y": 602,
+            "depth": 19,
+            "expected": 119,
+            "actual": 119,
+            "unlistedLabel": null,
+            "selected": 23330,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 13.900000005960464,
+              "toFrame": 15.900000005960464
+            }
+          },
+          {
+            "n": 14,
+            "pose": "overview",
+            "x": 536,
+            "y": 146,
+            "depth": 13,
+            "expected": 129,
+            "actual": 113,
+            "unlistedLabel": null,
+            "selected": 21054,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 13.799999997019768,
+              "toFrame": 15.799999997019768
+            }
+          },
+          {
+            "n": 15,
+            "pose": "overview",
+            "x": 358,
+            "y": 506,
+            "depth": 74,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 37,
+            "selected": 0,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 13.5,
+              "toFrame": 16
+            }
+          },
+          {
+            "n": 16,
+            "pose": "overview",
+            "x": 1015,
+            "y": 287,
+            "depth": 110,
+            "expected": 1,
+            "actual": 1,
+            "unlistedLabel": null,
+            "selected": 222962,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 9.100000001490116,
+              "toFrame": 11
+            }
+          },
+          {
+            "n": 17,
+            "pose": "overview",
+            "x": 571,
+            "y": 515,
+            "depth": 51,
+            "expected": 108,
+            "actual": 108,
+            "unlistedLabel": null,
+            "selected": 61547,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 14.899999998509884,
+              "toFrame": 17.69999999552965
+            }
+          },
+          {
+            "n": 18,
+            "pose": "overview",
+            "x": 637,
+            "y": 214,
+            "depth": 35,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 137,
+            "selected": 0,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 12.799999997019768,
+              "toFrame": 15.5
+            }
+          },
+          {
+            "n": 19,
+            "pose": "overview",
+            "x": 490,
+            "y": 578,
+            "depth": 16,
+            "expected": 176,
+            "actual": 196,
+            "unlistedLabel": null,
+            "selected": 29759,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 6.5,
+              "toFrame": 9.399999998509884
+            }
+          },
+          {
+            "n": 20,
+            "pose": "overview",
+            "x": 373,
+            "y": 639,
+            "depth": 15,
+            "expected": 196,
+            "actual": 196,
+            "unlistedLabel": null,
+            "selected": 29759,
+            "matchesFile": true,
+            "pass": true,
+            "latency": null
+          }
+        ]
+      },
+      "latency": {
+        "clicksTimed": 68,
+        "cold": {
+          "toSelection": 35.7,
+          "toFrame": 38.7
+        },
+        "toSelection": {
+          "p50": 12.3,
+          "p95": 14.8,
+          "max": 18.7
+        },
+        "toFrame": {
+          "p50": 14.2,
+          "p95": 17.6,
+          "max": 21.6
+        },
+        "toFrameSamples": [
+          15.8,
+          15.9,
+          7.7,
+          16,
+          9.2,
+          14.2,
+          12.4,
+          16,
+          9.1,
+          15.9,
+          15.8,
+          16,
+          11,
+          17.7,
+          15.5,
+          9.4,
+          7.5,
+          16.6,
+          14.4,
+          9.3,
+          13.3,
+          9.2,
+          14.3,
+          9.3,
+          16,
+          9.3,
+          16,
+          15.9,
+          14.3,
+          11,
+          21.6,
+          14.2,
+          7.8,
+          11,
+          15.9,
+          15.7,
+          9.3,
+          14.1,
+          9.2,
+          14.2,
+          10.7,
+          15.8,
+          9.2,
+          15.8,
+          15.9,
+          13.7,
+          11,
+          17.6,
+          13.7,
+          7.6,
+          9.2,
+          16,
+          14.3,
+          9.2,
+          16,
+          9.2,
+          15.7,
+          10.9,
+          15.9,
+          9.1,
+          15.8,
+          15.9,
+          14.1,
+          10.8,
+          19.2,
+          14.1,
+          7.5
+        ]
+      },
+      "network": {
+        "httpRequestsDuringClicks": 0,
+        "urls": [],
+        "resourceEntriesDelta": 0
+      },
+      "sweep": {
+        "step": 48,
+        "clicks": 348,
+        "passed": 164,
+        "onObjects": {
+          "clicks": 284,
+          "passed": 126
+        },
+        "onBackground": {
+          "clicks": 64,
+          "passed": 38
+        },
+        "byDepthPx": {
+          "0-4": {
+            "clicks": 81,
+            "passed": 25
+          },
+          "5-12": {
+            "clicks": 74,
+            "passed": 31
+          },
+          "13+": {
+            "clicks": 193,
+            "passed": 108
+          }
+        },
+        "byObject": {
+          "1": {
+            "clicks": 93,
+            "passed": 38
+          },
+          "15": {
+            "clicks": 3,
+            "passed": 2
+          },
+          "29": {
+            "clicks": 15,
+            "passed": 2
+          },
+          "99": {
+            "clicks": 5,
+            "passed": 4
+          },
+          "108": {
+            "clicks": 110,
+            "passed": 62
+          },
+          "113": {
+            "clicks": 28,
+            "passed": 8
+          },
+          "119": {
+            "clicks": 4,
+            "passed": 1
+          },
+          "176": {
+            "clicks": 25,
+            "passed": 8
+          },
+          "196": {
+            "clicks": 1,
+            "passed": 1
+          },
+          "background": {
+            "clicks": 64,
+            "passed": 38
+          }
+        },
+        "differences": [
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 130,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 136,
+            "depth": 7,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 537,
+            "y": 130,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "depth": 14,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 130,
+            "expected": 15,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 633,
+            "y": 130,
+            "expected": 113,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 681,
+            "y": 130,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 25,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 729,
+            "y": 130,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 25,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 777,
+            "y": 130,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 23,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 825,
+            "y": 130,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 149,
+            "depth": 2,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 130,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 11,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 130,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 7,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 345,
+            "y": 178,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 101,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 441,
+            "y": 178,
+            "expected": null,
+            "actual": 15,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 21000
+          },
+          {
+            "pose": "closeup",
+            "x": 537,
+            "y": 178,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "depth": 2,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 178,
+            "expected": 29,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 4,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 681,
+            "y": 178,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 43,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 729,
+            "y": 178,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 67,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 777,
+            "y": 178,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 49,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 825,
+            "y": 178,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 181,
+            "depth": 7,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 921,
+            "y": 178,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 35,
+            "depth": 13,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1065,
+            "y": 178,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 11,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 178,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 53,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 226,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 57,
+            "depth": 0,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 537,
+            "y": 226,
+            "expected": null,
+            "actual": 15,
+            "unlistedLabel": null,
+            "depth": 5,
+            "pass": false,
+            "selected": 21000
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 226,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 37,
+            "depth": 3,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 633,
+            "y": 226,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 137,
+            "depth": 4,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 681,
+            "y": 226,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 36,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 729,
+            "y": 226,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 25,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 777,
+            "y": 226,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 17,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 226,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 226,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 45,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1161,
+            "y": 226,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 93,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 345,
+            "y": 274,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 26,
+            "depth": 58,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 393,
+            "y": 274,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 14,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 441,
+            "y": 274,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 189,
+            "depth": 24,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 274,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 109,
+            "depth": 3,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 633,
+            "y": 274,
+            "expected": 113,
+            "actual": 1,
+            "unlistedLabel": null,
+            "depth": 7,
+            "pass": false,
+            "selected": 222962
+          },
+          {
+            "pose": "closeup",
+            "x": 681,
+            "y": 274,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 15,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 729,
+            "y": 274,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 18,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 825,
+            "y": 274,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 9,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 873,
+            "y": 274,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 41,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 921,
+            "y": 274,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 14,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 274,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 274,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 274,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 25,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1161,
+            "y": 274,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 73,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 345,
+            "y": 322,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 26,
+            "depth": 20,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 441,
+            "y": 322,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 56,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 322,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 109,
+            "depth": 35,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 777,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 2,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 825,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 43,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 921,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 22,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 10,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1065,
+            "y": 322,
+            "expected": null,
+            "actual": 1,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 222962
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 322,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 2,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1161,
+            "y": 322,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 50,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 393,
+            "y": 370,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 26,
+            "depth": 23,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 370,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 16,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 120,
+            "depth": 7,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 633,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 120,
+            "depth": 2,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 777,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 36,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 825,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 70,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 873,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 31,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 370,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 9,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 9,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 3,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1161,
+            "y": 370,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 24,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 441,
+            "y": 418,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 121,
+            "depth": 8,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 418,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 120,
+            "depth": 7,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 729,
+            "y": 418,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 107,
+            "depth": 4,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 418,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 23,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1065,
+            "y": 418,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 35,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 418,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1161,
+            "y": 418,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 16,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 537,
+            "y": 466,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 60,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 466,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 212,
+            "depth": 42,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 681,
+            "y": 466,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 9,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 466,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 24,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 393,
+            "y": 514,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 6,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 514,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 30,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 633,
+            "y": 514,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 13,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 345,
+            "y": 562,
+            "expected": 99,
+            "actual": null,
+            "unlistedLabel": 55,
+            "depth": 12,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 109,
+            "depth": 89,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 56,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 12,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1065,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 5,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1161,
+            "y": 562,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 15,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 873,
+            "y": 610,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 7,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 921,
+            "y": 610,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 28,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 610,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 69,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 610,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 31,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1065,
+            "y": 610,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 14,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 610,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 130,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 57,
+            "depth": 4,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 130,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 149,
+            "depth": 0,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 729,
+            "y": 130,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 149,
+            "depth": 17,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 130,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 54,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 130,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 25,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1065,
+            "y": 130,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 34,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 178,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 57,
+            "depth": 3,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 178,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "depth": 15,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 178,
+            "expected": 29,
+            "actual": 15,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 21000
+          },
+          {
+            "pose": "overview",
+            "x": 681,
+            "y": 178,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 178,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 54,
+            "depth": 21,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 178,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 11,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 178,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 245,
+            "depth": 45,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 226,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 187,
+            "depth": 8,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 226,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "depth": 4,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 226,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "depth": 15,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 537,
+            "y": 226,
+            "expected": null,
+            "actual": 113,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 21054
+          },
+          {
+            "pose": "overview",
+            "x": 681,
+            "y": 226,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 19,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 226,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 226,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 274,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "depth": 8,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 585,
+            "y": 274,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 149,
+            "depth": 23,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 777,
+            "y": 274,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 9,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 274,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 7,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 322,
+            "expected": null,
+            "actual": 15,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 21000
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 322,
+            "expected": null,
+            "actual": 1,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 222962
+          },
+          {
+            "pose": "overview",
+            "x": 489,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 109,
+            "depth": 0,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 585,
+            "y": 322,
+            "expected": 113,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 729,
+            "y": 322,
+            "expected": null,
+            "actual": 1,
+            "unlistedLabel": null,
+            "depth": 26,
+            "pass": false,
+            "selected": 222962
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 18,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 8,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 322,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 24,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 370,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 184,
+            "depth": 0,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 370,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 53,
+            "depth": 28,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 489,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 137,
+            "depth": 5,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 537,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 137,
+            "depth": 6,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 370,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 9,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 681,
+            "y": 370,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 30,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 777,
+            "y": 370,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 370,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 11,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 1113,
+            "y": 370,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 13,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1161,
+            "y": 370,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 61,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 418,
+            "expected": null,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 418,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 121,
+            "depth": 11,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 489,
+            "y": 418,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 216,
+            "depth": 14,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 537,
+            "y": 418,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 109,
+            "depth": 10,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 418,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 31,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 729,
+            "y": 418,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 12,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 418,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 18,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 969,
+            "y": 418,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 14,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1065,
+            "y": 418,
+            "expected": 119,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 5,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1113,
+            "y": 418,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 14,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1161,
+            "y": 418,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 42,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 466,
+            "expected": 176,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 30,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 466,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 62,
+            "depth": 16,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 466,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 729,
+            "y": 466,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 109,
+            "depth": 5,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 466,
+            "expected": 108,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 466,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 19,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 969,
+            "y": 466,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1065,
+            "y": 466,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 514,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 13,
+            "depth": 19,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 681,
+            "y": 514,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 13,
+            "depth": 32,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 514,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 514,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 5,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 514,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 6,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 969,
+            "y": 514,
+            "expected": 119,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 4,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1017,
+            "y": 514,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 7,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 562,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 489,
+            "y": 562,
+            "expected": 176,
+            "actual": 196,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 29759
+          },
+          {
+            "pose": "overview",
+            "x": 585,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 13,
+            "depth": 9,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 13,
+            "depth": 13,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 562,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 3,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 562,
+            "expected": 119,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 969,
+            "y": 562,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 9,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1017,
+            "y": 562,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 23,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1065,
+            "y": 562,
+            "expected": null,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 19,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 610,
+            "expected": null,
+            "actual": 196,
+            "unlistedLabel": null,
+            "depth": 15,
+            "pass": false,
+            "selected": 29759
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 610,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 6,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 489,
+            "y": 610,
+            "expected": null,
+            "actual": 196,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 29759
+          },
+          {
+            "pose": "overview",
+            "x": 537,
+            "y": 610,
+            "expected": 1,
+            "actual": 196,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 29759
+          },
+          {
+            "pose": "overview",
+            "x": 585,
+            "y": 610,
+            "expected": 1,
+            "actual": 196,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 29759
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 610,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 8,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 729,
+            "y": 610,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 138,
+            "depth": 0,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 777,
+            "y": 610,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 138,
+            "depth": 11,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 610,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 46,
+            "depth": 4,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 969,
+            "y": 610,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 40,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1017,
+            "y": 610,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 26,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1065,
+            "y": 610,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 13,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1113,
+            "y": 610,
+            "expected": null,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1161,
+            "y": 610,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 17,
+            "pass": false,
+            "selected": 81081
+          }
+        ]
+      },
+      "robustness": [
+        {
+          "name": "click selects the whole object",
+          "pass": true,
+          "detail": {
+            "selected": 61547
+          }
+        },
+        {
+          "name": "undo clears it and redo restores it",
+          "pass": true,
+          "detail": {
+            "afterUndo": 0,
+            "afterRedo": 61547
+          }
+        },
+        {
+          "name": "clicking another object replaces the selection",
+          "pass": true,
+          "detail": {
+            "selected": 222962,
+            "expected": 222962
+          }
+        },
+        {
+          "name": "clicking the selected object again adds no undo entry",
+          "pass": true,
+          "detail": {
+            "selectedAfterOneUndo": 0
+          }
+        },
+        {
+          "name": "clicking background clears the selection (and undo brings it back)",
+          "pass": true,
+          "detail": {
+            "afterEmptyClick": 0,
+            "afterUndo": 61547
+          }
+        },
+        {
+          "name": "a drag orbits the camera and leaves the selection alone",
+          "pass": true,
+          "detail": {
+            "cameraMoved": true,
+            "selected": 61547
+          }
+        },
+        {
+          "name": "after deleting an object, another object is still picked correctly",
+          "pass": true,
+          "detail": {
+            "total": 1204575,
+            "deleted": 61547,
+            "selected": 222962
+          }
+        },
+        {
+          "name": "after undoing the delete (restored rows), the object is picked correctly",
+          "pass": true,
+          "detail": {
+            "total": 1266122,
+            "selected": 61547
+          }
+        }
+      ]
+    },
+    "vote": {
+      "pickMode": "vote",
+      "easy": {
+        "count": 20,
+        "passed": 14,
+        "clicks": [
+          {
+            "n": 1,
+            "pose": "closeup",
+            "x": 478,
+            "y": 189,
+            "depth": 26,
+            "expected": 15,
+            "actual": 15,
+            "unlistedLabel": null,
+            "selected": 21000,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 7,
+              "toFrame": 9.100000001490116
+            }
+          },
+          {
+            "n": 2,
+            "pose": "closeup",
+            "x": 854,
+            "y": 502,
+            "depth": 122,
+            "expected": 108,
+            "actual": 108,
+            "unlistedLabel": null,
+            "selected": 61547,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 13.799999997019768,
+              "toFrame": 15.5
+            }
+          },
+          {
+            "n": 3,
+            "pose": "closeup",
+            "x": 719,
+            "y": 176,
+            "depth": 79,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "selected": 0,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 12.5,
+              "toFrame": 14.200000002980232
+            }
+          },
+          {
+            "n": 4,
+            "pose": "closeup",
+            "x": 345,
+            "y": 623,
+            "depth": 39,
+            "expected": 196,
+            "actual": 196,
+            "unlistedLabel": null,
+            "selected": 29759,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 7.300000004470348,
+              "toFrame": 9.399999998509884
+            }
+          },
+          {
+            "n": 5,
+            "pose": "closeup",
+            "x": 1160,
+            "y": 181,
+            "depth": 103,
+            "expected": 1,
+            "actual": 1,
+            "unlistedLabel": null,
+            "selected": 222962,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 15.700000002980232,
+              "toFrame": 17.700000002980232
+            }
+          },
+          {
+            "n": 6,
+            "pose": "closeup",
+            "x": 498,
+            "y": 579,
+            "depth": 97,
+            "expected": 108,
+            "actual": 108,
+            "unlistedLabel": null,
+            "selected": 61547,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 14.799999997019768,
+              "toFrame": 17.69999999552965
+            }
+          },
+          {
+            "n": 7,
+            "pose": "closeup",
+            "x": 414,
+            "y": 339,
+            "depth": 65,
+            "expected": 176,
+            "actual": 176,
+            "unlistedLabel": null,
+            "selected": 57299,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 13.699999995529652,
+              "toFrame": 15.899999998509884
+            }
+          },
+          {
+            "n": 8,
+            "pose": "closeup",
+            "x": 512,
+            "y": 131,
+            "depth": 27,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 12,
+            "selected": 0,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 12.899999998509884,
+              "toFrame": 15.300000004470348
+            }
+          },
+          {
+            "n": 9,
+            "pose": "closeup",
+            "x": 350,
+            "y": 550,
+            "depth": 19,
+            "expected": 99,
+            "actual": 196,
+            "unlistedLabel": null,
+            "selected": 29759,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 7.5999999940395355,
+              "toFrame": 9.299999997019768
+            }
+          },
+          {
+            "n": 10,
+            "pose": "overview",
+            "x": 1125,
+            "y": 184,
+            "depth": 138,
+            "expected": 1,
+            "actual": 1,
+            "unlistedLabel": null,
+            "selected": 222962,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 14.900000005960464,
+              "toFrame": 17.30000000447035
+            }
+          },
+          {
+            "n": 11,
+            "pose": "overview",
+            "x": 396,
+            "y": 189,
+            "depth": 29,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "selected": 0,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 13.699999995529652,
+              "toFrame": 15.599999994039536
+            }
+          },
+          {
+            "n": 12,
+            "pose": "overview",
+            "x": 1119,
+            "y": 532,
+            "depth": 44,
+            "expected": 99,
+            "actual": 99,
+            "unlistedLabel": null,
+            "selected": 81081,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 7.699999995529652,
+              "toFrame": 9.299999997019768
+            }
+          },
+          {
+            "n": 13,
+            "pose": "overview",
+            "x": 879,
+            "y": 602,
+            "depth": 19,
+            "expected": 119,
+            "actual": 119,
+            "unlistedLabel": null,
+            "selected": 23330,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 14,
+              "toFrame": 16.400000005960464
+            }
+          },
+          {
+            "n": 14,
+            "pose": "overview",
+            "x": 536,
+            "y": 146,
+            "depth": 13,
+            "expected": 129,
+            "actual": 113,
+            "unlistedLabel": null,
+            "selected": 21054,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 13.600000001490116,
+              "toFrame": 16
+            }
+          },
+          {
+            "n": 15,
+            "pose": "overview",
+            "x": 358,
+            "y": 506,
+            "depth": 74,
+            "expected": 176,
+            "actual": 176,
+            "unlistedLabel": null,
+            "selected": 57299,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 13.5,
+              "toFrame": 15.800000004470348
+            }
+          },
+          {
+            "n": 16,
+            "pose": "overview",
+            "x": 1015,
+            "y": 287,
+            "depth": 110,
+            "expected": 1,
+            "actual": 1,
+            "unlistedLabel": null,
+            "selected": 222962,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 16.899999998509884,
+              "toFrame": 19.299999997019768
+            }
+          },
+          {
+            "n": 17,
+            "pose": "overview",
+            "x": 571,
+            "y": 515,
+            "depth": 51,
+            "expected": 108,
+            "actual": 108,
+            "unlistedLabel": null,
+            "selected": 61547,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 15.100000001490116,
+              "toFrame": 17.69999999552965
+            }
+          },
+          {
+            "n": 18,
+            "pose": "overview",
+            "x": 637,
+            "y": 214,
+            "depth": 35,
+            "expected": 113,
+            "actual": 113,
+            "unlistedLabel": null,
+            "selected": 21054,
+            "matchesFile": true,
+            "pass": true,
+            "latency": {
+              "toSelection": 13.5,
+              "toFrame": 16.100000001490116
+            }
+          },
+          {
+            "n": 19,
+            "pose": "overview",
+            "x": 490,
+            "y": 578,
+            "depth": 16,
+            "expected": 176,
+            "actual": 196,
+            "unlistedLabel": null,
+            "selected": 29759,
+            "matchesFile": null,
+            "pass": false,
+            "latency": {
+              "toSelection": 14.699999995529652,
+              "toFrame": 17.599999994039536
+            }
+          },
+          {
+            "n": 20,
+            "pose": "overview",
+            "x": 373,
+            "y": 639,
+            "depth": 15,
+            "expected": 196,
+            "actual": 196,
+            "unlistedLabel": null,
+            "selected": 29759,
+            "matchesFile": true,
+            "pass": true,
+            "latency": null
+          }
+        ]
+      },
+      "latency": {
+        "clicksTimed": 76,
+        "cold": {
+          "toSelection": 7,
+          "toFrame": 9.1
+        },
+        "toSelection": {
+          "p50": 13.8,
+          "p95": 16,
+          "max": 16.9
+        },
+        "toFrame": {
+          "p50": 16,
+          "p95": 17.7,
+          "max": 19.4
+        },
+        "toFrameSamples": [
+          15.5,
+          14.2,
+          9.4,
+          17.7,
+          17.7,
+          15.9,
+          15.3,
+          9.3,
+          17.3,
+          15.6,
+          9.3,
+          16.4,
+          16,
+          15.8,
+          19.3,
+          17.7,
+          16.1,
+          17.6,
+          9.3,
+          16,
+          16,
+          9,
+          17.1,
+          17.6,
+          17.6,
+          16.1,
+          9.4,
+          12.7,
+          17.2,
+          11.4,
+          16,
+          19.4,
+          15.9,
+          17.6,
+          17.6,
+          17.6,
+          15.9,
+          10,
+          15.9,
+          14.2,
+          9.2,
+          17.6,
+          17.6,
+          17.5,
+          14.3,
+          7.6,
+          11,
+          17.4,
+          9.2,
+          17.5,
+          16,
+          15.8,
+          17.5,
+          17.7,
+          17.1,
+          15.8,
+          9.3,
+          15.9,
+          14.3,
+          7.9,
+          17.6,
+          17.6,
+          16,
+          15.8,
+          9.4,
+          12.6,
+          15.9,
+          9.1,
+          17.7,
+          16.8,
+          15.9,
+          17.6,
+          17.5,
+          17.1,
+          17.7
+        ]
+      },
+      "network": {
+        "httpRequestsDuringClicks": 0,
+        "urls": [],
+        "resourceEntriesDelta": 0
+      },
+      "sweep": {
+        "step": 48,
+        "clicks": 348,
+        "passed": 170,
+        "onObjects": {
+          "clicks": 284,
+          "passed": 139
+        },
+        "onBackground": {
+          "clicks": 64,
+          "passed": 31
+        },
+        "byDepthPx": {
+          "0-4": {
+            "clicks": 81,
+            "passed": 24
+          },
+          "5-12": {
+            "clicks": 74,
+            "passed": 32
+          },
+          "13+": {
+            "clicks": 193,
+            "passed": 114
+          }
+        },
+        "byObject": {
+          "1": {
+            "clicks": 93,
+            "passed": 42
+          },
+          "15": {
+            "clicks": 3,
+            "passed": 2
+          },
+          "29": {
+            "clicks": 15,
+            "passed": 2
+          },
+          "99": {
+            "clicks": 5,
+            "passed": 4
+          },
+          "108": {
+            "clicks": 110,
+            "passed": 67
+          },
+          "113": {
+            "clicks": 28,
+            "passed": 10
+          },
+          "119": {
+            "clicks": 4,
+            "passed": 1
+          },
+          "176": {
+            "clicks": 25,
+            "passed": 10
+          },
+          "196": {
+            "clicks": 1,
+            "passed": 1
+          },
+          "background": {
+            "clicks": 64,
+            "passed": 31
+          }
+        },
+        "differences": [
+          {
+            "pose": "closeup",
+            "x": 345,
+            "y": 130,
+            "expected": null,
+            "actual": 29,
+            "unlistedLabel": null,
+            "depth": 10,
+            "pass": false,
+            "selected": 35810
+          },
+          {
+            "pose": "closeup",
+            "x": 441,
+            "y": 130,
+            "expected": null,
+            "actual": 29,
+            "unlistedLabel": null,
+            "depth": 27,
+            "pass": false,
+            "selected": 35810
+          },
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 130,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 136,
+            "depth": 7,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 537,
+            "y": 130,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "depth": 14,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 130,
+            "expected": 15,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 633,
+            "y": 130,
+            "expected": 113,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 681,
+            "y": 130,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 25,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 729,
+            "y": 130,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 25,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 777,
+            "y": 130,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 23,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 825,
+            "y": 130,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 149,
+            "depth": 2,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 130,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 11,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 130,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 7,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 345,
+            "y": 178,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 101,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 441,
+            "y": 178,
+            "expected": null,
+            "actual": 15,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 21000
+          },
+          {
+            "pose": "closeup",
+            "x": 537,
+            "y": 178,
+            "expected": 29,
+            "actual": 15,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 21000
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 178,
+            "expected": 29,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 4,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 681,
+            "y": 178,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 43,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 729,
+            "y": 178,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 67,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 777,
+            "y": 178,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 49,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 825,
+            "y": 178,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 181,
+            "depth": 7,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 921,
+            "y": 178,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 35,
+            "depth": 13,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1065,
+            "y": 178,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 11,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 178,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 53,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 226,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 57,
+            "depth": 0,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 537,
+            "y": 226,
+            "expected": null,
+            "actual": 15,
+            "unlistedLabel": null,
+            "depth": 5,
+            "pass": false,
+            "selected": 21000
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 226,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 37,
+            "depth": 3,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 633,
+            "y": 226,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 137,
+            "depth": 4,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 681,
+            "y": 226,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 36,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 729,
+            "y": 226,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 25,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 777,
+            "y": 226,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 17,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 226,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 226,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 45,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1161,
+            "y": 226,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 93,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 393,
+            "y": 274,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 14,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 441,
+            "y": 274,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 189,
+            "depth": 24,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 274,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 109,
+            "depth": 3,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 537,
+            "y": 274,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 633,
+            "y": 274,
+            "expected": 113,
+            "actual": 1,
+            "unlistedLabel": null,
+            "depth": 7,
+            "pass": false,
+            "selected": 222962
+          },
+          {
+            "pose": "closeup",
+            "x": 681,
+            "y": 274,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 15,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 729,
+            "y": 274,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 18,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 825,
+            "y": 274,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 9,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 873,
+            "y": 274,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 41,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 921,
+            "y": 274,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 14,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 274,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 274,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 274,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 25,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 441,
+            "y": 322,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 56,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 322,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 109,
+            "depth": 35,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 777,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 2,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 825,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 43,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 921,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 22,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 10,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1065,
+            "y": 322,
+            "expected": null,
+            "actual": 1,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 222962
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 322,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 2,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 393,
+            "y": 370,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 26,
+            "depth": 23,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 370,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 16,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 120,
+            "depth": 7,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 633,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 120,
+            "depth": 2,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 777,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 36,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 825,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 70,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 873,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 31,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 370,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 9,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 3,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1161,
+            "y": 370,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 24,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 441,
+            "y": 418,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 121,
+            "depth": 8,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 418,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 120,
+            "depth": 7,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 681,
+            "y": 418,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 6,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 729,
+            "y": 418,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 107,
+            "depth": 4,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 418,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 418,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 23,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1065,
+            "y": 418,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 35,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 418,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1161,
+            "y": 418,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 16,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 466,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 212,
+            "depth": 42,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 466,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 24,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 345,
+            "y": 514,
+            "expected": null,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 9,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "closeup",
+            "x": 393,
+            "y": 514,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 6,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "closeup",
+            "x": 585,
+            "y": 514,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 30,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 633,
+            "y": 514,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 13,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 345,
+            "y": 562,
+            "expected": 99,
+            "actual": 196,
+            "unlistedLabel": null,
+            "depth": 12,
+            "pass": false,
+            "selected": 29759
+          },
+          {
+            "pose": "closeup",
+            "x": 489,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 109,
+            "depth": 89,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 56,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 12,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1065,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 5,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1161,
+            "y": 562,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 15,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 921,
+            "y": 610,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 28,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 969,
+            "y": 610,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 69,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1017,
+            "y": 610,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 31,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1065,
+            "y": 610,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 14,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "closeup",
+            "x": 1113,
+            "y": 610,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 111,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 130,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 57,
+            "depth": 4,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 130,
+            "expected": 1,
+            "actual": 113,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 21054
+          },
+          {
+            "pose": "overview",
+            "x": 729,
+            "y": 130,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 149,
+            "depth": 17,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 130,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 54,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 130,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 25,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1065,
+            "y": 130,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 34,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 178,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 57,
+            "depth": 3,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 178,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "depth": 15,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 178,
+            "expected": 29,
+            "actual": 15,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 21000
+          },
+          {
+            "pose": "overview",
+            "x": 681,
+            "y": 178,
+            "expected": 113,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 178,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 54,
+            "depth": 21,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 178,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 11,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 178,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 245,
+            "depth": 45,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 226,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 187,
+            "depth": 8,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 226,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "depth": 4,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 226,
+            "expected": 29,
+            "actual": null,
+            "unlistedLabel": 132,
+            "depth": 15,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 537,
+            "y": 226,
+            "expected": null,
+            "actual": 113,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 21054
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 226,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 226,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 274,
+            "expected": 29,
+            "actual": 15,
+            "unlistedLabel": null,
+            "depth": 8,
+            "pass": false,
+            "selected": 21000
+          },
+          {
+            "pose": "overview",
+            "x": 777,
+            "y": 274,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 9,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 274,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 7,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 322,
+            "expected": null,
+            "actual": 15,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 21000
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 322,
+            "expected": null,
+            "actual": 1,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 222962
+          },
+          {
+            "pose": "overview",
+            "x": 489,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 109,
+            "depth": 0,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 585,
+            "y": 322,
+            "expected": 113,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 729,
+            "y": 322,
+            "expected": null,
+            "actual": 1,
+            "unlistedLabel": null,
+            "depth": 26,
+            "pass": false,
+            "selected": 222962
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 18,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 322,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 8,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 322,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 24,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 370,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 184,
+            "depth": 0,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 370,
+            "expected": null,
+            "actual": 15,
+            "unlistedLabel": null,
+            "depth": 4,
+            "pass": false,
+            "selected": 21000
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 370,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 53,
+            "depth": 28,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 489,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 137,
+            "depth": 5,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 537,
+            "y": 370,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 137,
+            "depth": 6,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 370,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 9,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 681,
+            "y": 370,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 30,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 777,
+            "y": 370,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 370,
+            "expected": 1,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 11,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 1113,
+            "y": 370,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 13,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1161,
+            "y": 370,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 61,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 418,
+            "expected": null,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 418,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 121,
+            "depth": 11,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 489,
+            "y": 418,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 216,
+            "depth": 14,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 537,
+            "y": 418,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 109,
+            "depth": 10,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 418,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 31,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 729,
+            "y": 418,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 12,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 418,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 18,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 969,
+            "y": 418,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 14,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1065,
+            "y": 418,
+            "expected": 119,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 5,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1113,
+            "y": 418,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 14,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1161,
+            "y": 418,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 42,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 345,
+            "y": 466,
+            "expected": 176,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 30,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 466,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 62,
+            "depth": 16,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 466,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 466,
+            "expected": 108,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 1,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 466,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 19,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 969,
+            "y": 466,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1065,
+            "y": 466,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 514,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 13,
+            "depth": 19,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 681,
+            "y": 514,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 13,
+            "depth": 32,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 825,
+            "y": 514,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 873,
+            "y": 514,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 5,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 514,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 6,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 969,
+            "y": 514,
+            "expected": 119,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 4,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1017,
+            "y": 514,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 7,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 562,
+            "expected": 176,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 1,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 489,
+            "y": 562,
+            "expected": 176,
+            "actual": 196,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 29759
+          },
+          {
+            "pose": "overview",
+            "x": 585,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 13,
+            "depth": 9,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 562,
+            "expected": 108,
+            "actual": null,
+            "unlistedLabel": 13,
+            "depth": 13,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 921,
+            "y": 562,
+            "expected": 119,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 969,
+            "y": 562,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 9,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1017,
+            "y": 562,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 23,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1065,
+            "y": 562,
+            "expected": null,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 19,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 393,
+            "y": 610,
+            "expected": null,
+            "actual": 196,
+            "unlistedLabel": null,
+            "depth": 15,
+            "pass": false,
+            "selected": 29759
+          },
+          {
+            "pose": "overview",
+            "x": 441,
+            "y": 610,
+            "expected": null,
+            "actual": 108,
+            "unlistedLabel": null,
+            "depth": 6,
+            "pass": false,
+            "selected": 61547
+          },
+          {
+            "pose": "overview",
+            "x": 489,
+            "y": 610,
+            "expected": null,
+            "actual": 196,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 29759
+          },
+          {
+            "pose": "overview",
+            "x": 537,
+            "y": 610,
+            "expected": 1,
+            "actual": 196,
+            "unlistedLabel": null,
+            "depth": 3,
+            "pass": false,
+            "selected": 29759
+          },
+          {
+            "pose": "overview",
+            "x": 585,
+            "y": 610,
+            "expected": 1,
+            "actual": 196,
+            "unlistedLabel": null,
+            "depth": 2,
+            "pass": false,
+            "selected": 29759
+          },
+          {
+            "pose": "overview",
+            "x": 633,
+            "y": 610,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 0,
+            "depth": 8,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 729,
+            "y": 610,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 138,
+            "depth": 0,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 777,
+            "y": 610,
+            "expected": 1,
+            "actual": null,
+            "unlistedLabel": 138,
+            "depth": 11,
+            "pass": false,
+            "selected": 0
+          },
+          {
+            "pose": "overview",
+            "x": 969,
+            "y": 610,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 40,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1017,
+            "y": 610,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 26,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1065,
+            "y": 610,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 13,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1113,
+            "y": 610,
+            "expected": null,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 0,
+            "pass": false,
+            "selected": 81081
+          },
+          {
+            "pose": "overview",
+            "x": 1161,
+            "y": 610,
+            "expected": 1,
+            "actual": 99,
+            "unlistedLabel": null,
+            "depth": 17,
+            "pass": false,
+            "selected": 81081
+          }
+        ]
+      },
+      "robustness": [
+        {
+          "name": "click selects the whole object",
+          "pass": true,
+          "detail": {
+            "selected": 61547
+          }
+        },
+        {
+          "name": "undo clears it and redo restores it",
+          "pass": true,
+          "detail": {
+            "afterUndo": 0,
+            "afterRedo": 61547
+          }
+        },
+        {
+          "name": "clicking another object replaces the selection",
+          "pass": true,
+          "detail": {
+            "selected": 222962,
+            "expected": 222962
+          }
+        },
+        {
+          "name": "clicking the selected object again adds no undo entry",
+          "pass": true,
+          "detail": {
+            "selectedAfterOneUndo": 0
+          }
+        },
+        {
+          "name": "clicking background clears the selection (and undo brings it back)",
+          "pass": false,
+          "detail": {
+            "afterEmptyClick": 61547,
+            "afterUndo": 0
+          }
+        },
+        {
+          "name": "a drag orbits the camera and leaves the selection alone",
+          "pass": true,
+          "detail": {
+            "cameraMoved": true,
+            "selected": 61547
+          }
+        },
+        {
+          "name": "after deleting an object, another object is still picked correctly",
+          "pass": true,
+          "detail": {
+            "total": 1204575,
+            "deleted": 61547,
+            "selected": 222962
+          }
+        },
+        {
+          "name": "after undoing the delete (restored rows), the object is picked correctly",
+          "pass": true,
+          "detail": {
+            "total": 1266122,
+            "selected": 61547
+          }
+        }
+      ]
+    }
+  },
+  "failureShots": [
+    {
+      "n": 1,
+      "pose": "closeup",
+      "x": 1161,
+      "y": 226,
+      "expected": 1,
+      "depth": 93,
+      "single": {
+        "actual": null,
+        "unlistedLabel": 111,
+        "selected": 0
+      },
+      "vote": {
+        "actual": null,
+        "unlistedLabel": 111,
+        "selected": 0
+      }
+    },
+    {
+      "n": 2,
+      "pose": "closeup",
+      "x": 489,
+      "y": 562,
+      "expected": 108,
+      "depth": 89,
+      "single": {
+        "actual": null,
+        "unlistedLabel": 109,
+        "selected": 0
+      },
+      "vote": {
+        "actual": null,
+        "unlistedLabel": 109,
+        "selected": 0
+      }
+    },
+    {
+      "n": 3,
+      "pose": "closeup",
+      "x": 1161,
+      "y": 274,
+      "expected": 1,
+      "depth": 73,
+      "single": {
+        "actual": null,
+        "unlistedLabel": 111,
+        "selected": 0
+      },
+      "vote": {
+        "actual": 1,
+        "unlistedLabel": null,
+        "selected": 222962
+      }
+    },
+    {
+      "n": 4,
+      "pose": "closeup",
+      "x": 825,
+      "y": 370,
+      "expected": 108,
+      "depth": 70,
+      "single": {
+        "actual": null,
+        "unlistedLabel": 0,
+        "selected": 0
+      },
+      "vote": {
+        "actual": null,
+        "unlistedLabel": 0,
+        "selected": 0
+      }
+    }
+  ]
+}
