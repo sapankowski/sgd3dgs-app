@@ -1,0 +1,6 @@
+<svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- SGD3DGS object click: outlined cube with a pointer -->
+<path d="M17 9.5L24 13.5V21.5L17 25.5L10 21.5V13.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M10 13.5L17 17.5L24 13.5M17 17.5V25.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M23.2 30.4C22.9 31 22.1 31 21.9 30.4L20 24.6C19.8 24 20.4 23.4 21 23.6L26.8 25.6C27.4 25.8 27.4 26.6 26.8 26.9L25.2 27.6L27.3 29.7C27.6 30 27.5 30.5 27.2 30.8C26.8 31.2 26.3 31.2 26.1 31L23.9 28.8Z" fill="currentColor"/>
+</svg>
