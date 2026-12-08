@@ -1,14 +1,17 @@
 // SGD3DGS week-2 object panel: load a scene manifest (scene.json) plus its label
 // array (object_id.npy), list the manifest's objects, and select one object's
 // Gaussians through the editor's existing undoable selection command.
-// Week 3: also answers 'objects.pick' so the object-click tool can select a
-// whole object by clicking one of its Gaussians in the viewport.
+// Week 3: also answers 'objects.idOf' and 'objects.pick' so the object-click tool can
+// select a whole object by clicking one of its Gaussians in the viewport, and holds
+// the pick mode (single pixel or 5 x 5 vote) the tool reads.
 // Moving and undo are left entirely to the existing transform tools.
 
 import { Button, Container, Label } from '@playcanvas/pcui';
 
 import type { Events } from '../events';
 import { PermutedChunkSource } from '../io';
+import { isReservedObjectId, ObjectIndex } from '../object-index';
+import { PICK_RADIUS_VOTE } from '../pick-vote';
 import { readUint16Npy } from '../sgd3dgs/npy';
 import type { Splat } from '../splat';
 
@@ -44,12 +47,27 @@ class ObjectPanel extends Container {
         // one-line status / error message under the header
         const status = new Label({ text: 'Load scene.json + object_id.npy' });
 
+        // click picking: one pixel, or a 5 x 5 weighted vote (pick-vote.ts); read by
+        // 'select.object' through 'objects.pickRadius'
+        let pickRadius = 0;
+        const pickMode = new Button({ text: 'Pick: single pixel' });
+        pickMode.on('click', () => {
+            pickRadius = pickRadius ? 0 : PICK_RADIUS_VOTE;
+            pickMode.text = pickRadius ? 'Pick: 5×5 vote' : 'Pick: single pixel';
+        });
+        events.function('objects.pickRadius', () => pickRadius);
+
+        // the pick mode and the status line stack like the object list below them
+        const controls = new Container({ flex: true });
+        controls.append(pickMode);
+        controls.append(status);
+
         // container that will hold one button per object
         const list = new Container({ flex: true });
 
-        // assemble the panel: header, status line, object list
+        // assemble the panel: header, pick mode and status line, object list
         this.append(header);
-        this.append(status);
+        this.append(controls);
         this.append(list);
 
         // a hidden native file input; the "Load…" button clicks it programmatically
@@ -67,10 +85,13 @@ class ObjectPanel extends Container {
         // objects of the loaded manifest, by object_id (for click lookups)
         const objectsById = new Map<number, ManifestObject>();
 
-        // a function mapping an editor instance index of `splat` to its PLY file
-        // row (= index into object_id.npy), or an error message if the labels
+        // one ObjectIndex per loaded resource, built lazily on first use (about
+        // 7 ms for 1.27 M Gaussians) and dropped whenever new labels are loaded
+        let indexes = new WeakMap<object, ObjectIndex>();
+
+        // the ObjectIndex of `splat`'s resource, or an error message if the labels
         // cannot be used with this layer
-        const fileRowMapper = (splat: Splat): ((instance: number) => number) | string => {
+        const objectIndexFor = (splat: Splat): ObjectIndex | string => {
             if (!labels) {
                 return 'Load scene.json + object_id.npy first';
             }
@@ -84,40 +105,16 @@ class ObjectPanel extends Container {
                 return `Label count ${labels.length} ≠ PLY count ${source.meta.numGaussians}`;
             }
 
-            // on load the editor Morton-sorts a plain PLY for rendering speed
-            // (editor-splat-resource.ts, upload). If it did, `order[row]` gives the
-            // PLY file row that ended up at editor row `row`; otherwise rows are unchanged
-            const order = source instanceof PermutedChunkSource ? source.order : null;
-
-            // the layer's live instances; instance i shows static row sourceRow[i]
-            // (identity after a fresh load; differs after delete/duplicate/separate)
-            const { sourceRow } = splat.instances;
-
-            // editor instance -> static row -> PLY file row
-            return (instance: number) => {
-                const row = sourceRow[instance];
-                return order ? order[row] : row;
-            };
-        };
-
-        // build a selection mask of every Gaussian in `splat` labelled objectId.
-        // one byte per editor instance: 255 = "hit" (the format SelectOp expects)
-        const buildObjectMask = (splat: Splat, objectId: number, toFileRow: (instance: number) => number) => {
-            const { count } = splat.instances;
-            const mask = new Uint8Array(count);
-
-            // count how many Gaussians belong to the object, for the status line
-            let hits = 0;
-
-            // single pass over the instances; no Gaussian data is read or copied
-            for (let i = 0; i < count; i++) {
-                if (labels[toFileRow(i)] === objectId) {
-                    mask[i] = 255;
-                    hits++;
-                }
+            let index = indexes.get(source);
+            if (!index) {
+                // on load the editor Morton-sorts a plain PLY for rendering speed
+                // (editor-splat-resource.ts, upload). If it did, `order[row]` gives the
+                // PLY file row that ended up at editor row `row`; otherwise rows are unchanged
+                const order = source instanceof PermutedChunkSource ? source.order : undefined;
+                index = ObjectIndex.build(labels, order);
+                indexes.set(source, index);
             }
-
-            return { mask, hits };
+            return index;
         };
 
         // select every Gaussian whose label equals obj.object_id (object-list button)
@@ -129,47 +126,61 @@ class ObjectPanel extends Container {
                 return;
             }
 
-            const toFileRow = fileRowMapper(splat);
-            if (typeof toFileRow === 'string') {
-                status.text = toFileRow;
+            const index = objectIndexFor(splat);
+            if (typeof index === 'string') {
+                status.text = index;
                 return;
             }
 
-            const { mask, hits } = buildObjectMask(splat, obj.object_id, toFileRow);
+            const instances = index.instanceIndices(obj.object_id, splat.instances);
 
-            // existing editor command (editor.ts, 'select.mask'): wraps the mask in a
+            // existing editor command (editor.ts, 'select.mask'): wraps the indices in a
             // SelectOp, applies it to the active layer and records it for undo.
             // 'set' makes the selection equal to this object (replacing the old one)
-            events.fire('select.mask', 'set', mask);
+            events.fire('select.mask', 'set', instances);
 
             // report what happened
-            status.text = `${obj.name}: ${hits} Gaussians selected`;
+            status.text = `${obj.name}: ${instances.length} Gaussians selected`;
         };
 
+        // The selectable object a viewport pick landed on: the id of the clicked
+        // instance when the manifest lists it as movable, else null. Pure lookup,
+        // used by the click vote ('select.object') for every pixel it reads.
+        events.function('objects.idOf', (splat: Splat, instance: number) => {
+            const index = objectIndexFor(splat);
+            if (typeof index === 'string') {
+                return null;
+            }
+
+            const id = index.idOfInstance(instance, splat.instances);
+            return !isReservedObjectId(id) && objectsById.get(id)?.movable ? id : null;
+        });
+
         // click-to-object lookup used by the object-click tool (editor.ts,
-        // 'select.object'): given the Gaussian the user clicked, return the mask
-        // of its whole object, or null when the click should clear the selection
-        // (no labels, unlabelled/background Gaussian, or a non-movable object).
+        // 'select.object'): given the editor instance the user clicked, return the
+        // ascending instance indices of its whole object, or null when the click
+        // should clear the selection (no labels, a reserved or unlisted id, or a
+        // non-movable object). Pure lookup: no per-Gaussian scan of the labels.
         //
-        // SGD3DGS: this is the single-pixel MVP. Person 2's picking work (weighted
-        // neighbourhood vote, ambiguity handling) replaces how `instance` is chosen
-        // in editor.ts; this lookup stays the same.
+        // SGD3DGS: this is the single-pixel MVP. A weighted neighbourhood vote only
+        // changes how `instance` is chosen in editor.ts; this lookup stays the same.
         events.function('objects.pick', (splat: Splat, instance: number) => {
-            const toFileRow = fileRowMapper(splat);
-            if (typeof toFileRow === 'string') {
-                status.text = toFileRow;
+            const index = objectIndexFor(splat);
+            if (typeof index === 'string') {
+                status.text = index;
                 return null;
             }
 
-            const obj = objectsById.get(labels[toFileRow(instance)]);
-            if (!obj || !obj.movable) {
-                status.text = 'No object under cursor';
+            const id = index.idOfInstance(instance, splat.instances);
+            const obj = objectsById.get(id);
+            if (isReservedObjectId(id) || !obj || !obj.movable) {
+                status.text = `No object under cursor (label ${id})`;
                 return null;
             }
 
-            const { mask, hits } = buildObjectMask(splat, obj.object_id, toFileRow);
-            status.text = `${obj.name}: ${hits} Gaussians selected`;
-            return mask;
+            const instances = index.instanceIndices(id, splat.instances);
+            status.text = `${obj.name}: ${instances.length} Gaussians selected`;
+            return instances;
         });
 
         // rebuild the list of object buttons from the manifest
@@ -227,8 +238,9 @@ class ObjectPanel extends Container {
                     );
                 }
 
-                // keep the labels for later clicks
+                // keep the labels for later clicks; indexes built from the old ones are stale
                 labels = parsed;
+                indexes = new WeakMap();
 
                 // build one button per manifest object
                 showObjects(manifest.objects ?? []);

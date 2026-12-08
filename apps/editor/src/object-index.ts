@@ -16,18 +16,32 @@ const OBJECT_UNKNOWN = 65535;
 // Rows are *static rows* of the shared resource, the same index space as
 // GaussianInstances.sourceRow, not instance indices. Use `instanceIndices` to
 // translate when a layer has had instances removed or restored.
+//
+// The reverse direction (row or instance -> id, for click picking) reads the
+// original label array through the same row order instead of copying it, so the
+// labels passed to `build` must not be modified afterwards.
 class ObjectIndex {
     readonly numRows: number;
     readonly numIds: number;
     // numIds + 1 entries
     readonly offsets: Uint32Array;
     readonly rows: Uint32Array;
+    private readonly labels: Uint16Array;
+    private readonly order?: Uint32Array;
 
-    private constructor(numRows: number, offsets: Uint32Array, rows: Uint32Array) {
+    private constructor(
+        numRows: number,
+        offsets: Uint32Array,
+        rows: Uint32Array,
+        labels: Uint16Array,
+        order?: Uint32Array
+    ) {
         this.numRows = numRows;
         this.numIds = offsets.length - 1;
         this.offsets = offsets;
         this.rows = rows;
+        this.labels = labels;
+        this.order = order;
     }
 
     // `labels` is in file order (the order of object_id.npy). The editor
@@ -58,7 +72,7 @@ class ObjectIndex {
         for (let row = 0; row < numRows; ++row) {
             rows[cursors[labels[order ? order[row] : row]]++] = row;
         }
-        return new ObjectIndex(numRows, offsets, rows);
+        return new ObjectIndex(numRows, offsets, rows, labels, order);
     }
 
     get byteSize() {
@@ -86,6 +100,19 @@ class ObjectIndex {
     // static rows as ranges: O(count(id)), compact when the object is spatially coherent
     rangesOf(id: number) {
         return IndexRanges.fromSortedIndices(this.rowsOf(id));
+    }
+
+    // object id of a static row, or -1 when the row does not exist. O(1)
+    idOfRow(row: number) {
+        if (!(row >= 0 && row < this.numRows)) return -1;
+        return this.labels[this.order ? this.order[row] : row];
+    }
+
+    // object id of one instance of a layer (what a viewport pick returns), via
+    // the layer's instance -> row map; -1 when the instance does not exist. O(1)
+    idOfInstance(instance: number, instances: GaussianInstances) {
+        if (!(instance >= 0 && instance < instances.count)) return -1;
+        return this.idOfRow(instances.sourceRow[instance]);
     }
 
     // Ascending *instance* indices of an object's rows in a layer. Rows the layer
@@ -121,4 +148,7 @@ class ObjectIndex {
     }
 }
 
-export { ObjectIndex, OBJECT_BACKGROUND, OBJECT_AMBIGUOUS, OBJECT_UNKNOWN };
+// ids that never name a movable object
+const isReservedObjectId = (id: number) => id === OBJECT_BACKGROUND || id === OBJECT_AMBIGUOUS || id === OBJECT_UNKNOWN;
+
+export { ObjectIndex, OBJECT_BACKGROUND, OBJECT_AMBIGUOUS, OBJECT_UNKNOWN, isReservedObjectId };

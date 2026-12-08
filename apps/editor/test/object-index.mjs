@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { SelectObjectOp } from './.build/src/edit-ops.js';
 import { GaussianInstances } from './.build/src/gaussian-instances.js';
 import { IndexRanges } from './.build/src/index-ranges.js';
-import { ObjectIndex } from './.build/src/object-index.js';
+import { ObjectIndex, isReservedObjectId } from './.build/src/object-index.js';
+import { pickWeight, voteWinner } from './.build/src/pick-vote.js';
 import { State } from './.build/src/splat-state.js';
 
 const device = {
@@ -73,6 +74,56 @@ const checks = {
         assert.equal(instances.count, 6);
         assert.deepEqual(Array.from(index.instanceIndices(1, instances)), [0, 2, 5]);
         assert.ok(removed.sourceRow.length === 1);
+    },
+
+    'idOfRow and idOfInstance read the label through the row order, removals and restores'() {
+        // file-order labels; order[row] = the file row at editor row `row`
+        const labels = Uint16Array.of(5, 6, 5, 7);
+        const order = Uint32Array.of(3, 2, 1, 0);
+        const index = ObjectIndex.build(labels, order);
+        assert.deepEqual([0, 1, 2, 3].map((row) => index.idOfRow(row)), [7, 5, 6, 5]);
+        assert.equal(index.idOfRow(-1), -1);
+        assert.equal(index.idOfRow(4), -1);
+
+        const instances = new GaussianInstances(device, 4);
+        assert.deepEqual([0, 1, 2, 3].map((i) => index.idOfInstance(i, instances)), [7, 5, 6, 5]);
+        assert.equal(index.idOfInstance(4, instances), -1);
+
+        // removing row 1 shifts later instances down by one; restoring appends it last
+        instances.remove(IndexRanges.fromSortedIndices([1]));
+        assert.deepEqual([0, 1, 2].map((i) => index.idOfInstance(i, instances)), [7, 6, 5]);
+        assert.equal(index.idOfInstance(3, instances), -1);
+        instances.appendMissing(4);
+        assert.deepEqual([0, 1, 2, 3].map((i) => index.idOfInstance(i, instances)), [7, 6, 5, 5]);
+
+        // every instance a click can land on belongs to the object whose instances include it
+        for (let i = 0; i < instances.count; ++i) {
+            const id = index.idOfInstance(i, instances);
+            assert.ok(Array.from(index.instanceIndices(id, instances)).includes(i));
+        }
+    },
+
+    'reserved object ids are background, ambiguous and unknown'() {
+        assert.deepEqual([0, 1, 65533, 65534, 65535].map(isReservedObjectId), [true, false, false, true, true]);
+    },
+
+    'pickWeight is 1 at the click and falls off with distance'() {
+        assert.equal(pickWeight(0, 0), 1);
+        assert.equal(pickWeight(1, 0), pickWeight(0, -1));
+        assert.ok(pickWeight(2, 2) < pickWeight(1, 1) && pickWeight(1, 1) < pickWeight(1, 0));
+    },
+
+    'voteWinner picks the heaviest object, ignores empty pixels and breaks ties by id'() {
+        // a centre pixel of object 9 outweighs two edge pixels of object 4
+        assert.deepEqual(voteWinner([4, 9, 4], [0.2, 1, 0.2]), { id: 9, index: 1 });
+        // but three edge pixels outweigh the centre; the representative is the heaviest of them
+        assert.deepEqual(voteWinner([4, 9, 4, 4], [0.5, 0.9, 0.6, 0.1]), { id: 4, index: 2 });
+        // pixels without a selectable object do not vote
+        assert.deepEqual(voteWinner([-1, -1, 3], [1, 1, 0.1]), { id: 3, index: 2 });
+        assert.equal(voteWinner([-1, -1], [1, 1]), null);
+        assert.equal(voteWinner([], []), null);
+        // equal totals: the lower id wins
+        assert.equal(voteWinner([8, 2], [0.5, 0.5]).id, 2);
     },
 
     'instanceIndices returns every instance of a repeated source row'() {
