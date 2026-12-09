@@ -897,6 +897,54 @@ const registerEditorEvents = (events: Events, editHistory: EditHistory, scene: S
         });
     });
 
+    // SGD3DGS click-to-object selection: pick the frontmost Gaussian under the
+    // cursor (same single-pixel id pick as select.colorMatch), ask the object
+    // panel ('objects.pick') for the mask of every Gaussian sharing its
+    // object_id, and make that the selection. A click on nothing, on an
+    // unlabelled Gaussian or with no labels loaded clears the selection.
+    // Runs entirely in the browser; undoable like every other SelectOp.
+    events.function('select.object', (point: { x: number; y: number }) => {
+        const nx = Math.max(0, Math.min(1, point.x));
+        const ny = Math.max(0, Math.min(1, point.y));
+
+        return runSelectionGesture(scene.commandQueue, {
+            snapshot: gestureSnapshot,
+            run: async ({ frame, footprint, splats }, ctx) => {
+                const { width, height } = frame.target;
+                if (!width || !height) {
+                    return;
+                }
+
+                for (const splat of splats) {
+                    if (!splat.scene) continue;
+
+                    const { ids } = await scene.camera.pickIds(
+                        ctx,
+                        frame,
+                        splat,
+                        'set',
+                        footprint,
+                        nx,
+                        ny,
+                        1 / width,
+                        1 / height
+                    );
+                    const pickId = ids[0];
+                    const hit = pickId !== undefined && pickId !== 0xffffffff && pickId < splat.instances.count;
+
+                    const mask = hit ? (events.invoke('objects.pick', splat, pickId) as Uint8Array | null) : null;
+
+                    if (!mask && splat.numSelected === 0) {
+                        // nothing to clear: don't push a no-op onto the undo stack
+                        continue;
+                    }
+
+                    await ctx.apply(new SelectOp(splat, 'set', mask ?? new Uint8Array(splat.instances.count)));
+                }
+            }
+        });
+    });
+
     // Eyedropper selection with SelectOp so undo/redo and selection state updates remain consistent.
     // Threshold acts as a per-channel absolute difference: 0 only matches identical colors while 1 matches everything.
     // TO DO:

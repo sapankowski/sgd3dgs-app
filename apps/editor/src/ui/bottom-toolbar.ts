@@ -13,6 +13,7 @@ import brushSvg from './svg/select-brush.svg';
 import eyedropperSvg from './svg/select-eyedropper.svg';
 import floodSvg from './svg/select-flood.svg';
 import lassoSvg from './svg/select-lasso.svg';
+import objectSvg from './svg/select-object.svg';
 import pickerSvg from './svg/select-picker.svg';
 import polygonSvg from './svg/select-poly.svg';
 import sphereBrushSvg from './svg/select-sphere-brush.svg';
@@ -238,6 +239,12 @@ class BottomToolbar extends Container {
             { tool: 'floodSelection', svg: floodSvg, localeKey: 'tooltip.bottom-toolbar.flood-selection' }
         ]);
 
+        // SGD3DGS click-to-object selection
+        const object = new Button({
+            id: 'bottom-toolbar-object',
+            class: 'toolbar-tool'
+        });
+
         const sphereBrush = new Button({
             id: 'bottom-toolbar-sphere-brush',
             class: 'toolbar-tool'
@@ -302,6 +309,7 @@ class BottomToolbar extends Container {
         redo.dom.appendChild(createSvg(redoSvg));
         picker.dom.appendChild(createSvg(pickerSvg));
         brush.dom.appendChild(createSvg(brushSvg));
+        object.dom.appendChild(createSvg(objectSvg));
         sphereBrush.dom.appendChild(createSvg(sphereBrushSvg));
         sphere.dom.appendChild(createSvg(sphereSvg));
         box.dom.appendChild(createSvg(boxSvg));
@@ -319,7 +327,7 @@ class BottomToolbar extends Container {
         this.append(undo);
         this.append(redo);
         this.append(new Element({ class: 'toolbar-separator' }));
-        this.append(well(picker, brush, polygon, eyedropper));
+        this.append(well(picker, brush, polygon, eyedropper, object));
         this.append(new Element({ class: 'toolbar-separator' }));
         this.append(well(sphereBrush, sphere, box));
         // crop belongs in the well above when it returns
@@ -336,6 +344,7 @@ class BottomToolbar extends Container {
         brush.dom.addEventListener('click', () => events.fire('tool.brushSelection'));
         sphereBrush.dom.addEventListener('click', () => events.fire('tool.sphereBrushSelection'));
         picker.dom.addEventListener('click', () => events.fire('tool.rectSelection'));
+        object.dom.addEventListener('click', () => events.fire('tool.objectSelection'));
         sphere.dom.addEventListener('click', () => events.fire('tool.sphereSelection'));
         box.dom.addEventListener('click', () => events.fire('tool.boxSelection'));
         move.dom.addEventListener('click', () => events.fire('tool.move'));
@@ -362,6 +371,7 @@ class BottomToolbar extends Container {
         events.on('tool.activated', (toolName: string) => {
             picker.class[toolName === 'rectSelection' ? 'add' : 'remove']('active');
             brush.class[toolName === 'brushSelection' ? 'add' : 'remove']('active');
+            object.class[toolName === 'objectSelection' ? 'add' : 'remove']('active');
             sphereBrush.class[toolName === 'sphereBrushSelection' ? 'add' : 'remove']('active');
             sphere.class[toolName === 'sphereSelection' ? 'add' : 'remove']('active');
             box.class[toolName === 'boxSelection' ? 'add' : 'remove']('active');
@@ -381,6 +391,7 @@ class BottomToolbar extends Container {
         tooltips.register(redo, tooltip('tooltip.bottom-toolbar.redo', 'edit.redo'));
         tooltips.register(picker, tooltip('tooltip.bottom-toolbar.rectangle-selection', 'tool.rectSelection'));
         tooltips.register(brush, tooltip('tooltip.bottom-toolbar.brush-selection', 'tool.brushSelection'));
+        tooltips.register(object, tooltip('tooltip.bottom-toolbar.object-selection', 'tool.objectSelection'));
         tooltips.register(
             sphereBrush,
             tooltip('tooltip.bottom-toolbar.sphere-brush-selection', 'tool.sphereBrushSelection')

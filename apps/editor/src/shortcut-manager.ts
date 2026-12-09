@@ -52,6 +52,7 @@ const defaultShortcuts: Record<string, ShortcutBinding> = {
     'tool.sphereBrushSelection': { keys: ['b'], shift: 'required' },
     'tool.floodSelection': { keys: ['o'] },
     'tool.eyedropperSelection': { keys: ['e'], ctrl: 'required', capture: true },
+    'tool.objectSelection': { keys: ['k'] },
     'tool.brushSelection.smaller': { keys: ['['], repeat: true },
     'tool.brushSelection.bigger': { keys: [']'], repeat: true },
     'tool.deactivate': { keys: ['Escape'] },
