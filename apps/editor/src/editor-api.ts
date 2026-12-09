@@ -129,7 +129,7 @@ const intersectSelect = async (
     await ctx.apply(selectOp);
 };
 
-const SELECTION_OPS = new Set(['selectOp', 'selectAll', 'selectNone', 'selectInvert']);
+const SELECTION_OPS = new Set(['selectOp', 'selectObject', 'selectAll', 'selectNone', 'selectInvert']);
 
 const isSelectionOp = (op: EditOp): boolean => {
     if (op instanceof MultiOp) {

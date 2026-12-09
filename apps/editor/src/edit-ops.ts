@@ -165,6 +165,70 @@ class SelectOp extends StateOp {
     }
 }
 
+// Select an object's gaussians given as ascending instance indices (see
+// ObjectIndex.instanceIndices). Same rules as SelectOp - only clean or selected
+// instances are touched, so locked/hidden ones stay out - but the add and remove
+// paths walk the object's own indices instead of scanning every instance. Only
+// 'set' still needs one pass over the flags, to find the selection to clear.
+// Both bit changes are recorded, so undo restores the previous selection exactly.
+class SelectObjectOp {
+    name = 'selectObject';
+
+    splat: Splat;
+    toSelect: IndexRanges;
+    toDeselect: IndexRanges;
+
+    constructor(splat: Splat, instances: Uint32Array, op: 'add' | 'remove' | 'set') {
+        const state = splat.instances.flags;
+        const pick = (keep: (s: number) => boolean) => {
+            const kept = new Uint32Array(instances.length);
+            let n = 0;
+            for (let k = 0; k < instances.length; ++k) {
+                if (keep(state[instances[k]])) kept[n++] = instances[k];
+            }
+            return IndexRanges.fromSortedIndices(kept.subarray(0, n));
+        };
+        const empty = IndexRanges.fromSortedIndices([]);
+
+        this.splat = splat;
+        this.toSelect = op === 'remove' ? empty : pick((s) => s === 0);
+        if (op === 'add') {
+            this.toDeselect = empty;
+        } else if (op === 'remove') {
+            this.toDeselect = pick((s) => s === State.selected);
+        } else if (splat.instances.numSelected === 0) {
+            this.toDeselect = empty;
+        } else {
+            const isMember = sortedPredicate(instances);
+            // isMember must see every index in order: its cursor only advances when called
+            this.toDeselect = IndexRanges.fromPredicate(
+                splat.instances.count,
+                (i) => !isMember(i) && state[i] === State.selected
+            );
+        }
+    }
+
+    async do() {
+        const { instances } = this.splat;
+        instances.setBits(this.toSelect, State.selected);
+        instances.clearBits(this.toDeselect, State.selected);
+        await this.splat.updateState();
+    }
+
+    async undo() {
+        const { instances } = this.splat;
+        instances.clearBits(this.toSelect, State.selected);
+        instances.setBits(this.toDeselect, State.selected);
+        await this.splat.updateState();
+    }
+
+    destroy() {
+        this.splat = null;
+        this.toSelect = null;
+        this.toDeselect = null;
+    }
+}
+
 class HideSelectionOp extends StateOp {
     name = 'hideSelection';
 
@@ -680,6 +744,7 @@ export {
     SelectNoneOp,
     SelectInvertOp,
     SelectOp,
+    SelectObjectOp,
     HideSelectionOp,
     UnhideAllOp,
     RemoveInstancesOp,
