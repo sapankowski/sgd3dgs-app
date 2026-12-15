@@ -33,3 +33,77 @@ $scene-panel-top: $edge + $menu-height + 28px;
     max-height: 300px;
     overflow: auto;
 }
+// SGD3DGS week 4: label artifact import progress and errors (object-panel.ts)
+.object-import {
+    padding: 4px 8px;
+}
+
+.object-import-bar {
+    height: 4px;
+    margin: 4px 0 6px;
+    background-color: $bcg-darker;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.object-import-bar-fill {
+    width: 0;
+    height: 100%;
+    background-color: $clr-hilight;
+    transition: width 0.1s linear;
+}
+
+.object-import-step {
+    display: block;
+    margin: 1px 0;
+    font-size: 12px;
+    white-space: normal;
+
+    &.pending,
+    &.skipped {
+        color: $text-darkest;
+    }
+
+    &.running {
+        color: $text-primary;
+    }
+
+    &.ok {
+        color: #7dc97d;
+    }
+
+    &.failed {
+        color: $error;
+    }
+}
+
+.object-import-error {
+    margin: 4px 8px;
+    padding: 6px 8px;
+    border-left: 3px solid $error;
+    background-color: $bcg-darker;
+
+    .pcui-label {
+        display: block;
+        margin: 2px 0;
+        white-space: normal;
+    }
+}
+
+.object-import-error-title {
+    color: $error;
+    font-weight: bold;
+}
+
+.object-import-error-hint {
+    color: $text-secondary;
+    font-style: italic;
+}
+
+.object-import-warning {
+    display: block;
+    margin: 2px 8px;
+    font-size: 12px;
+    color: $clr-icon-hilight;
+    white-space: normal;
+}

@@ -3,21 +3,41 @@
 // Gaussians through the editor's existing undoable selection command.
 // Week 3: also answers 'objects.pick' so the object-click tool can select a
 // whole object by clicking one of its Gaussians in the viewport.
+// Week 4: importing a label artifact shows a progress bar and one row per
+// validation step (sgd3dgs/label-artifact.ts). An invalid artifact is rejected
+// with the failed step, the reason and a hint, and the previous labels stay.
 // Moving and undo are left entirely to the existing transform tools.
 
 import { Button, Container, Label } from '@playcanvas/pcui';
 
 import type { Events } from '../events';
 import { PermutedChunkSource } from '../io';
-import { readUint16Npy } from '../sgd3dgs/npy';
+import { LabelImportError, STEPS, validateLabelArtifact } from '../sgd3dgs/label-artifact';
+import type { ManifestObject, StepId, StepState } from '../sgd3dgs/label-artifact';
 import type { Splat } from '../splat';
 
-// the subset of a schema-0.1 manifest object this panel needs
-// (full schema: schemas/scene-manifest-0.1.schema.json)
-type ManifestObject = {
-    object_id: number;
-    name: string;
-    movable: boolean;
+// symbol shown in front of each validation step
+const STATE_ICON: Record<StepState | 'pending', string> = {
+    pending: '○',
+    running: '…',
+    ok: '✓',
+    skipped: '–',
+    failed: '✗'
+};
+
+// read a File into memory, reporting the fraction read so far
+const readWithProgress = async (file: File, onProgress: (bytes: number) => void): Promise<ArrayBuffer> => {
+    const reader = file.stream().getReader();
+    const out = new Uint8Array(file.size);
+    let offset = 0;
+    for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        out.set(value, offset);
+        offset += value.length;
+        onProgress(offset);
+    }
+    return out.buffer;
 };
 
 class ObjectPanel extends Container {
@@ -44,13 +64,54 @@ class ObjectPanel extends Container {
         // one-line status / error message under the header
         const status = new Label({ text: 'Load scene.json + object_id.npy' });
 
+        // import progress: a bar for reading the files, then one row per check
+        const importBox = new Container({ class: 'object-import', hidden: true });
+        const bar = new Container({ class: 'object-import-bar' });
+        const barFill = document.createElement('div');
+        barFill.className = 'object-import-bar-fill';
+        bar.dom.appendChild(barFill);
+        importBox.append(bar);
+        const stepRows = new Map<StepId, Label>();
+        for (const step of STEPS) {
+            const row = new Label({ class: ['object-import-step', 'pending'] });
+            stepRows.set(step.id, row);
+            importBox.append(row);
+        }
+
+        // error box: failed step, what is wrong, how to fix it
+        const errorBox = new Container({ class: 'object-import-error', hidden: true });
+        const errorTitle = new Label({ class: 'object-import-error-title' });
+        const errorMessage = new Label({ class: 'object-import-error-message' });
+        const errorHint = new Label({ class: 'object-import-error-hint' });
+        errorBox.append(errorTitle);
+        errorBox.append(errorMessage);
+        errorBox.append(errorHint);
+
+        // non-fatal findings of the last successful import
+        const warningList = new Container({ class: 'object-import-warnings', hidden: true });
+
         // container that will hold one button per object
         const list = new Container({ flex: true });
 
-        // assemble the panel: header, status line, object list
+        // assemble the panel: header, status line, import progress, errors, object list
         this.append(header);
         this.append(status);
+        this.append(importBox);
+        this.append(errorBox);
+        this.append(warningList);
         this.append(list);
+
+        const setBar = (fraction: number) => {
+            barFill.style.width = `${Math.round(Math.min(1, fraction) * 100)}%`;
+        };
+
+        const setStep = (id: StepId, state: StepState | 'pending', detail = '') => {
+            const row = stepRows.get(id);
+            const title = STEPS.find(s => s.id === id).title;
+            row.text = `${STATE_ICON[state]} ${title}${detail ? ` — ${detail}` : ''}`;
+            row.class.remove('pending', 'running', 'ok', 'skipped', 'failed');
+            row.class.add(state);
+        };
 
         // a hidden native file input; the "Load…" button clicks it programmatically
         const fileInput = document.createElement('input');
@@ -173,7 +234,7 @@ class ObjectPanel extends Container {
         });
 
         // rebuild the list of object buttons from the manifest
-        const showObjects = (objects: ManifestObject[]) => {
+        const showObjects = (objects: ManifestObject[], counts: Map<number, number>) => {
             // remove buttons from a previously loaded manifest
             list.clear();
             objectsById.clear();
@@ -181,8 +242,8 @@ class ObjectPanel extends Container {
             for (const obj of objects) {
                 objectsById.set(obj.object_id, obj);
 
-                // one button per object, labelled "name (#id)"
-                const button = new Button({ text: `${obj.name} (#${obj.object_id})` });
+                // one button per object, labelled "name (#id) · Gaussian count"
+                const button = new Button({ text: `${obj.name} (#${obj.object_id}) · ${counts.get(obj.object_id) ?? 0}` });
 
                 // non-movable objects are listed but cannot be picked
                 button.enabled = obj.movable;
@@ -213,31 +274,56 @@ class ObjectPanel extends Container {
                 return;
             }
 
+            // reset the progress view; the previous labels stay until all checks pass
+            loadButton.enabled = false;
+            importBox.hidden = false;
+            errorBox.hidden = true;
+            warningList.hidden = true;
+            warningList.clear();
+            STEPS.forEach(step => setStep(step.id, 'pending'));
+            setBar(0);
+            status.text = `Reading ${npyFile.name}…`;
+
             try {
-                // read and parse the manifest JSON
-                const manifest = JSON.parse(await jsonFile.text());
+                // read both files, reporting bytes read
+                const total = jsonFile.size + npyFile.size;
+                const manifestText = await jsonFile.text();
+                const npyBuffer = await readWithProgress(npyFile, bytes => setBar((jsonFile.size + bytes) / total));
+                setBar(1);
+                status.text = 'Validating…';
 
-                // read the label file's raw bytes and parse them into a Uint16Array
-                const parsed = readUint16Npy(await npyFile.arrayBuffer());
+                // compare against the active PLY layer when one is loaded
+                const splat = activeSplat();
+                const layer = splat ? { count: splat.resource.source.meta.numGaussians, name: splat.name } : null;
 
-                // the manifest records how many labels it expects; check the file agrees
-                if (manifest.labels?.gaussian_count !== parsed.length) {
-                    throw new Error(
-                        `manifest expects ${manifest.labels?.gaussian_count} labels, file has ${parsed.length}`
-                    );
+                const result = await validateLabelArtifact({
+                    manifestText,
+                    npyBuffer,
+                    npyName: npyFile.name,
+                    layer,
+                    onStep: setStep
+                });
+
+                // every check passed: apply the new labels and objects
+                labels = result.labels;
+                showObjects(result.objects, result.objectCounts);
+
+                for (const text of result.warnings) {
+                    warningList.append(new Label({ text: `⚠ ${text}`, class: 'object-import-warning' }));
                 }
+                warningList.hidden = result.warnings.length === 0;
 
-                // keep the labels for later clicks
-                labels = parsed;
-
-                // build one button per manifest object
-                showObjects(manifest.objects ?? []);
-
-                // show which method produced the labels (week-2 stretch goal)
-                status.text = `${manifest.objects?.length ?? 0} objects · labels by ${manifest.labels?.method ?? 'unknown'}`;
+                status.text = `Imported ${result.objects.length} objects · labels by ${result.method}`;
             } catch (err) {
-                // invalid JSON, wrong dtype, wrong count, etc.
-                status.text = `Load failed: ${(err as Error).message}`;
+                // show which check failed, why, and how to fix it
+                const step = err instanceof LabelImportError ? STEPS.find(s => s.id === err.step).title : 'Reading files';
+                errorTitle.text = `Import rejected: ${step}`;
+                errorMessage.text = (err as Error).message;
+                errorHint.text = err instanceof LabelImportError ? err.hint : '';
+                errorBox.hidden = false;
+                status.text = labels ? 'Import failed · previous labels kept' : 'Import failed · no labels loaded';
+            } finally {
+                loadButton.enabled = true;
             }
         });
     }
