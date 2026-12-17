@@ -15,6 +15,8 @@ import type { Element } from './element';
 import { ElementType } from './element';
 import type { Events } from './events';
 import type { GridPlane } from './infinite-grid';
+import { applyObjectSelection, queueObjectSelection } from './object-selection';
+import { pickWeight, voteWinner } from './pick-vote';
 import type { Scene } from './scene';
 import { runSelectionGesture } from './selection-gesture';
 import { packRegion, emptyRegion, rectRegion } from './selection-rectangle';
@@ -897,15 +899,17 @@ const registerEditorEvents = (events: Events, editHistory: EditHistory, scene: S
         });
     });
 
-    // SGD3DGS click-to-object selection: pick the frontmost Gaussian under the
-    // cursor (same single-pixel id pick as select.colorMatch), ask the object
-    // panel ('objects.pick') for the mask of every Gaussian sharing its
-    // object_id, and make that the selection. A click on nothing, on an
-    // unlabelled Gaussian or with no labels loaded clears the selection.
-    // Runs entirely in the browser; undoable like every other SelectOp.
+    // SGD3DGS click-to-object selection: read the id buffer around the cursor (a single
+    // pixel, or a small weighted vote when the object panel asks for one, see
+    // pick-vote.ts), ask the object panel ('objects.idOf') which selectable object each
+    // pixel's Gaussian belongs to, and ask it ('objects.pick') for the instances of
+    // every Gaussian sharing the winning object_id, which become the selection. A click
+    // with no object under it, or with no labels loaded, clears the selection.
+    // Runs entirely in the browser; undoable like every other selection op.
     events.function('select.object', (point: { x: number; y: number }) => {
         const nx = Math.max(0, Math.min(1, point.x));
         const ny = Math.max(0, Math.min(1, point.y));
+        const radius = (events.invoke('objects.pickRadius') as number | undefined) ?? 0;
 
         return runSelectionGesture(scene.commandQueue, {
             snapshot: gestureSnapshot,
@@ -915,34 +919,68 @@ const registerEditorEvents = (events: Events, editHistory: EditHistory, scene: S
                     return;
                 }
 
+                // the clicked pixel and the window of pixels around it, clipped to the target
+                const cx = Math.min(width - 1, Math.floor(nx * width));
+                const cy = Math.min(height - 1, Math.floor(ny * height));
+                const x0 = Math.max(0, cx - radius);
+                const y0 = Math.max(0, cy - radius);
+                const x1 = Math.min(width, cx + radius + 1);
+                const y1 = Math.min(height, cy + radius + 1);
+
                 for (const splat of splats) {
                     if (!splat.scene) continue;
 
-                    const { ids } = await scene.camera.pickIds(
+                    // offsets keep the requested rectangle inside whole pixels, so exactly (x1 - x0) x (y1 - y0) are read
+                    const pick = await scene.camera.pickIds(
                         ctx,
                         frame,
                         splat,
                         'set',
                         footprint,
-                        nx,
-                        ny,
-                        1 / width,
-                        1 / height
+                        (x0 + 0.25) / width,
+                        (y0 + 0.25) / height,
+                        (x1 - x0 - 0.5) / width,
+                        (y1 - y0 - 0.5) / height
                     );
-                    const pickId = ids[0];
-                    const hit = pickId !== undefined && pickId !== 0xffffffff && pickId < splat.instances.count;
 
-                    const mask = hit ? (events.invoke('objects.pick', splat, pickId) as Uint8Array | null) : null;
+                    const isInstance = (id: number | undefined) =>
+                        id !== undefined && id !== 0xffffffff && id < splat.instances.count;
 
-                    if (!mask && splat.numSelected === 0) {
-                        // nothing to clear: don't push a no-op onto the undo stack
-                        continue;
-                    }
+                    const candidates: number[] = [];
+                    const weights: number[] = [];
+                    pick.ids.forEach((id, k) => {
+                        const dx = pick.x + (k % pick.width) - cx;
+                        const dy = pick.y + Math.floor(k / pick.width) - cy;
+                        const object = isInstance(id)
+                            ? (events.invoke('objects.idOf', splat, id) as number | null)
+                            : null;
+                        candidates.push(object ?? -1);
+                        weights.push(pickWeight(dx, dy));
+                    });
 
-                    await ctx.apply(new SelectOp(splat, 'set', mask ?? new Uint8Array(splat.instances.count)));
+                    // with no winner the clicked pixel stands in, so the panel can report what was under the cursor
+                    const winner = voteWinner(candidates, weights);
+                    const instance = winner
+                        ? pick.ids[winner.index]
+                        : pick.ids[(cy - pick.y) * pick.width + (cx - pick.x)];
+
+                    // ascending instance indices of the clicked object, or null to clear
+                    const object = isInstance(instance)
+                        ? (events.invoke('objects.pick', splat, instance) as Uint32Array | null)
+                        : null;
+
+                    await applyObjectSelection(ctx, splat, object);
                 }
             }
         });
+    });
+
+    // Objects-list selection: `resolve` maps a target layer to the object's
+    // instance indices inside the command slot, so selections queued while the
+    // queue is busy each replace the one before rather than all applying
+    // against the flags as they were when the buttons were clicked
+    events.function('select.objectInstances', (resolve: (splat: Splat) => Uint32Array | null) => {
+        return queueObjectSelection(scene.commandQueue, () => selectedSplats().filter((splat) => splat.scene), resolve);
     });
 
     // Eyedropper selection with SelectOp so undo/redo and selection state updates remain consistent.

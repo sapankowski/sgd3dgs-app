@@ -25,6 +25,11 @@ class ObjectClickSelection {
         let picking = false;
 
         const pointerdown = (event: PointerEvent) => {
+            // a second pointer (e.g. the other finger of a pinch) moves the camera
+            // even while the first one holds still, so the pending press is no click
+            if (press && event.pointerId !== press.pointerId) {
+                press.dragged = true;
+            }
             const primary = event.pointerType === 'mouse' ? event.button === 0 : event.isPrimary;
             if (!primary || press) {
                 return;
