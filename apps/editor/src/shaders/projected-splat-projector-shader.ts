@@ -166,7 +166,11 @@ struct ProjectorUniforms {
     viewMode: u32,
     viewProp: u32,
     viewRange: vec2f,
-    viewColor: vec4f
+    viewColor: vec4f,
+    // SGD3DGS label views (label-view.ts), drawn when viewMode is 0: 0 off,
+    // 1 colour by object, 2 object boundaries, 3 unknown and background,
+    // 4 selection (orange) over grey
+    labelMode: u32
 }
 
 // Turbo colour map (polynomial fit): blue at 0, red at 1
@@ -200,15 +204,17 @@ fn turbo(x: f32) -> vec3f {
 @group(0) @binding(7) var<storage, read> instancePalette: array<u32>;
 // max depth per block of the previous stochastic frame (projected-splat-depth-reduce-shader)
 @group(0) @binding(8) var<storage, read> prevDepthMax: array<f32>;
-@group(0) @binding(9) var transformA: texture_2d<u32>;
-@group(0) @binding(10) var transformB: texture_2d<f32>;
-@group(0) @binding(11) var splatColor: texture_2d<f32>;
-@group(0) @binding(12) var transformPalette: texture_2d<f32>;
-@group(0) @binding(13) var colorPalette: texture_2d<f32>;
-${bands > 0 ? '@group(0) @binding(14) var splatSH_1to3: texture_2d<u32>;' : ''}
-${bands > 1 ? '@group(0) @binding(15) var splatSH_4to7: texture_2d<u32>;\n@group(0) @binding(16) var splatSH_8to11: texture_2d<u32>;' : ''}
-${bands > 2 ? '@group(0) @binding(17) var splatSH_12to15: texture_2d<u32>;' : ''}
-@group(0) @binding(${14 + (bands > 0 ? 1 : 0) + (bands > 1 ? 2 : 0) + (bands > 2 ? 1 : 0)}) var<uniform> uniforms: ProjectorUniforms;
+// one label class byte per static row, four to a word (label-view.ts)
+@group(0) @binding(9) var<storage, read> labelCodes: array<u32>;
+@group(0) @binding(10) var transformA: texture_2d<u32>;
+@group(0) @binding(11) var transformB: texture_2d<f32>;
+@group(0) @binding(12) var splatColor: texture_2d<f32>;
+@group(0) @binding(13) var transformPalette: texture_2d<f32>;
+@group(0) @binding(14) var colorPalette: texture_2d<f32>;
+${bands > 0 ? '@group(0) @binding(15) var splatSH_1to3: texture_2d<u32>;' : ''}
+${bands > 1 ? '@group(0) @binding(16) var splatSH_4to7: texture_2d<u32>;\n@group(0) @binding(17) var splatSH_8to11: texture_2d<u32>;' : ''}
+${bands > 2 ? '@group(0) @binding(18) var splatSH_12to15: texture_2d<u32>;' : ''}
+@group(0) @binding(${15 + (bands > 0 ? 1 : 0) + (bands > 1 ? 2 : 0) + (bands > 2 ? 1 : 0)}) var<uniform> uniforms: ProjectorUniforms;
 
 ${shCode(bands)}
 ${indexToUvWGSL('sourceCoord', 'uniforms.sourceWidth')}
@@ -258,6 +264,24 @@ fn logSortKey(value: f32) -> u32 {
 // per-instance editor state, packed 4 bytes to a word
 fn instanceFlagByte(instance: u32) -> u32 {
     return (instanceFlags[instance >> 2u] >> ((instance & 3u) * 8u)) & 0xffu;
+}
+
+// label class byte of a static row: bits 0-6 class (0 background, 1 unknown,
+// 2+ object slot), bit 7 boundary
+fn labelCodeByte(row: u32) -> u32 {
+    let word = row >> 2u;
+    if (word >= arrayLength(&labelCodes)) {
+        return 1u;
+    }
+    return (labelCodes[word] >> ((row & 3u) * 8u)) & 0xffu;
+}
+
+// a distinct saturated colour per object slot: golden-angle hue steps from a
+// blue-green, so the first object does not look like a yellow source colour
+fn labelObjectColor(slot: u32) -> vec3f {
+    let h = fract(f32(slot) * 0.381966 + 0.47);
+    let k = (vec3f(5.0, 3.0, 1.0) + h * 6.0) % vec3f(6.0);
+    return vec3f(1.0) - 0.85 * clamp(min(k, 4.0 - k), vec3f(0.0), vec3f(1.0));
 }
 
 @compute @workgroup_size(256)
@@ -567,6 +591,44 @@ fn main(
             let clay = mix(vec3f(0.78, 0.76, 0.72), clamp(color.rgb, vec3f(0.0), vec3f(1.0)), 0.25);
             color = vec4f(clay * (0.12 + 0.88 * lambert * lambert), color.a);
         }
+    } else if (uniforms.labelMode != 0u) {
+        // label views recolour only: alpha, and with it the picture's
+        // coverage and every pick, stays what normal rendering draws
+        let luma = dot(clamp(color.rgb, vec3f(0.0), vec3f(1.0)), vec3f(0.299, 0.587, 0.114));
+        let code = labelCodeByte(sourceIndex);
+        let cls = code & 0x7fu;
+        let boundary = (code & 0x80u) != 0u;
+        let shade = 0.45 + 0.55 * luma;
+        let dim = vec3f(0.1 + 0.25 * luma);
+        var rgb = dim;
+        if (uniforms.labelMode == 1u) {
+            // each listed object its own colour; unknown magenta; background grey
+            if (cls >= 2u) {
+                rgb = labelObjectColor(cls - 2u) * shade;
+            } else if (cls == 1u) {
+                rgb = vec3f(1.0, 0.1, 0.85) * shade;
+            }
+        } else if (uniforms.labelMode == 2u) {
+            // the boundary band: object side in the object's colour, the other
+            // side red-orange; interiors dimmed, objects keeping a faint tint
+            if (boundary) {
+                rgb = select(vec3f(1.0, 0.3, 0.08), labelObjectColor(cls - 2u), cls >= 2u) * (0.6 + 0.4 * luma);
+            } else if (cls >= 2u) {
+                rgb = mix(dim, labelObjectColor(cls - 2u) * shade, 0.3);
+            }
+        } else if (uniforms.labelMode == 3u) {
+            // what no listed object owns: unknown magenta, background amber,
+            // objects grey
+            if (cls == 1u) {
+                rgb = vec3f(1.0, 0.1, 0.85) * shade;
+            } else if (cls == 0u) {
+                rgb = vec3f(1.0, 0.62, 0.1) * shade;
+            }
+        } else if ((state & 1u) != 0u) {
+            // live selection view: the selection orange, everything else grey
+            rgb = vec3f(1.0, 0.55, 0.05) * shade;
+        }
+        color = vec4f(rgb, color.a);
     }
 
     let selected = (state & 1u) != 0u && uniforms.selectionEnabled != 0u;

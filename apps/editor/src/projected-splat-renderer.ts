@@ -50,6 +50,8 @@ import { createGradeTerms, gradeRows, gradeTerms } from './color-grade';
 import type { GradeParams } from './color-grade';
 import { maskByteSize } from './data-processor/histogram-config';
 import { effectiveModel } from './editor-splat-resource';
+import { LABEL_MODE_UNIFORM } from './label-view';
+import type { LabelViewMode } from './label-view';
 import type { Scene } from './scene';
 import { footprintIntersect } from './shaders/footprint-intersect-shader';
 import { projectedSplatDepthReduce } from './shaders/projected-splat-depth-reduce-shader';
@@ -281,6 +283,11 @@ class ProjectedSplatRenderer {
     private readonly frameView = new Mat4();
     private frameClipZ = [0, 0, 0, 0];
     private readonly frameFocal = new Vec2();
+    // SGD3DGS label views: the label class bytes of each resource on the gpu,
+    // re-uploaded when the object panel's codes change version, and a one-word
+    // stand-in bound for layers without labels
+    private readonly labelBuffers = new Map<object, { version: number; buffer: StorageBuffer }>();
+    private emptyLabels: StorageBuffer | null = null;
 
     constructor(scene: Scene) {
         this.scene = scene;
@@ -338,6 +345,7 @@ class ProjectedSplatRenderer {
         this.material.setParameter('ringsCount', 0);
         this.material.setParameter('pickMode', 0);
         this.material.setParameter('pickFootprint', 1);
+        this.material.setParameter('pickMinAlpha', 0);
         this.material.setParameter('warpStrength', 0);
         this.material.setParameter('cameraParams', [0, 1, 0, 0]);
         this.material.update();
@@ -442,8 +450,9 @@ class ProjectedSplatRenderer {
     }
 
     // footprint is the gesture's selection footprint, passed in rather than
-    // read live so toggling it can't change a finished stroke
-    preparePick(splat: Splat, pickOp: number, depth: boolean, footprint: number) {
+    // read live so toggling it can't change a finished stroke. minAlpha > 0
+    // makes an id pick skip fragments fainter than that at the pixel
+    preparePick(splat: Splat, pickOp: number, depth: boolean, footprint: number, minAlpha = 0) {
         if (this.drawSlot >= 0) {
             this.meshInstance.setIndirect(null, this.drawSlot, 1);
         }
@@ -457,6 +466,7 @@ class ProjectedSplatRenderer {
         // visibility compute, and depth estimation always uses true footprints,
         // so both render at 1
         this.material.setParameter('pickFootprint', depth || footprint === 0 ? 1 : footprint);
+        this.material.setParameter('pickMinAlpha', depth ? 0 : minAlpha);
     }
 
     finishPick() {
@@ -465,6 +475,7 @@ class ProjectedSplatRenderer {
         this.material.setParameter('pickOp', 2);
         this.material.setParameter('pickMode', 0);
         this.material.setParameter('pickFootprint', 1);
+        this.material.setParameter('pickMinAlpha', 0);
     }
 
     // Switch between the default sorted premultiplied-alpha renderer and the
@@ -578,7 +589,8 @@ class ProjectedSplatRenderer {
             new UniformFormat('viewMode', UNIFORMTYPE_UINT),
             new UniformFormat('viewProp', UNIFORMTYPE_UINT),
             new UniformFormat('viewRange', UNIFORMTYPE_VEC2),
-            new UniformFormat('viewColor', UNIFORMTYPE_VEC4)
+            new UniformFormat('viewColor', UNIFORMTYPE_VEC4),
+            new UniformFormat('labelMode', UNIFORMTYPE_UINT)
         ]);
         const bindGroupFormat = new BindGroupFormat(this.device, [
             new BindStorageBufferFormat('sortKeys', SHADERSTAGE_COMPUTE),
@@ -590,6 +602,7 @@ class ProjectedSplatRenderer {
             new BindStorageBufferFormat('instanceFlags', SHADERSTAGE_COMPUTE, true),
             new BindStorageBufferFormat('instancePalette', SHADERSTAGE_COMPUTE, true),
             new BindStorageBufferFormat('prevDepthMax', SHADERSTAGE_COMPUTE, true),
+            new BindStorageBufferFormat('labelCodes', SHADERSTAGE_COMPUTE, true),
             ...textureFormats,
             new BindUniformBufferFormat('uniforms', SHADERSTAGE_COMPUTE)
         ]);
@@ -965,6 +978,10 @@ class ProjectedSplatRenderer {
         const lockedColor = events.invoke('lockedClr');
         const viewBands = events.invoke('view.bands') as number;
         const antiAlias = events.invoke('view.antiAlias');
+        // SGD3DGS live label view (label-view.ts); 0 when the object panel is absent
+        const labelMode = events.functions.has('labels.viewMode')
+            ? (LABEL_MODE_UNIFORM[events.invoke('labels.viewMode') as LabelViewMode] ?? 0)
+            : 0;
         // Size culling is visual only: selection and depth queries need every footprint.
         const minPixelSize = forPick ? 0 : ((events.invoke('view.minPixelSize') as number) ?? 0);
 
@@ -1168,6 +1185,9 @@ class ProjectedSplatRenderer {
             // render_view's analysis views
             const viewOverride = this.scene.viewOverride;
             compute.setParameter('viewMode', viewOverride ? VIEW_MODES[viewOverride.mode] : 0);
+            // a render_view analysis view replaces the live label view
+            compute.setParameter('labelMode', viewOverride ? 0 : labelMode);
+            compute.setParameter('labelCodes', this.labelBufferFor(splat, labelMode));
             compute.setParameter('viewProp', viewOverride?.prop ?? 0);
             compute.setParameter('viewRange', viewOverride?.range ?? [0, 1]);
             compute.setParameter(
@@ -1595,7 +1615,42 @@ class ProjectedSplatRenderer {
         };
     }
 
+    // the gpu copy of a layer's label class bytes ('labels.codes', from the
+    // object panel), or the one-word stand-in when the view is off or the layer
+    // has none. Uploaded once per code version; a resource that is gone, or
+    // whose codes were dropped, frees its buffer here
+    private labelBufferFor(splat: Splat, labelMode: number) {
+        const { events } = this.scene;
+        const resource = splat.resource;
+        const codes =
+            labelMode !== 0 && events.functions.has('labels.codes')
+                ? (events.invoke('labels.codes', splat) as { version: number; words: Uint32Array } | null)
+                : null;
+        let entry = this.labelBuffers.get(resource);
+        if (codes && (!entry || entry.version !== codes.version)) {
+            entry?.buffer.destroy();
+            const buffer = new StorageBuffer(this.device, Math.max(4, codes.words.byteLength), BUFFERUSAGE_COPY_DST);
+            buffer.write(0, codes.words, 0, codes.words.length);
+            entry = { version: codes.version, buffer };
+            this.labelBuffers.set(resource, entry);
+        } else if (!codes && entry && labelMode !== 0) {
+            entry.buffer.destroy();
+            this.labelBuffers.delete(resource);
+            entry = undefined;
+        }
+        if (codes && entry) return entry.buffer;
+        if (!this.emptyLabels) {
+            this.emptyLabels = new StorageBuffer(this.device, 4, BUFFERUSAGE_COPY_DST);
+        }
+        return this.emptyLabels;
+    }
+
     destroy() {
+        for (const entry of this.labelBuffers.values()) {
+            entry.buffer.destroy();
+        }
+        this.labelBuffers.clear();
+        this.emptyLabels?.destroy();
         for (const placement of this.placements) {
             placement.compute?.destroy();
         }

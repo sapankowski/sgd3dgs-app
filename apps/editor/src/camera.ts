@@ -1142,8 +1142,9 @@ class Camera extends Element {
 
     // id-pick a normalized screen rectangle against one splat under the frame:
     // the frontmost instance index per render-target pixel (0xffffffff where
-    // none), filtered by the selection op as the pick shader does. Runs in the
-    // caller's command slot.
+    // none), filtered by the selection op as the pick shader does. minAlpha > 0
+    // skips fragments fainter than that at the pixel. Runs in the caller's
+    // command slot.
     pickIds(
         ctx: CommandContext,
         frame: CameraFrame,
@@ -1153,11 +1154,12 @@ class Camera extends Element {
         x: number,
         y: number,
         width: number,
-        height: number
+        height: number,
+        minAlpha = 0
     ) {
         return this.holdFrames(() =>
             this.picker.withTargetSize('id', frame.target, () => {
-                this.withFrame(frame, () => this.picker.prepareId(splat, mode, footprint));
+                this.withFrame(frame, () => this.picker.prepareId(splat, mode, footprint, minAlpha));
                 return this.picker.readIds(x, y, width, height);
             })
         );

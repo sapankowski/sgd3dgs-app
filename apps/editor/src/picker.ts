@@ -147,8 +147,9 @@ class Picker {
     }
 
     // Prepare for ID picking by rendering the specified splat. footprint is the
-    // gesture's selection footprint, passed in rather than read live
-    prepareId(splat: Splat, mode: 'add' | 'remove' | 'set' | 'intersect', footprint: number) {
+    // gesture's selection footprint, passed in rather than read live. minAlpha >
+    // 0 skips fragments fainter than that at the pixel (object click only)
+    prepareId(splat: Splat, mode: 'add' | 'remove' | 'set' | 'intersect', footprint: number, minAlpha = 0) {
         if (!this.idRenderTarget) {
             return;
         }
@@ -174,7 +175,7 @@ class Picker {
         // Set picker uniforms
         this.device.scope.resolve('pickOp').setValue(pickOpIndex);
         this.device.scope.resolve('pickMode').setValue(0);
-        this.scene.projectedSplatRenderer.preparePick(splat, pickOpIndex, false, footprint);
+        this.scene.projectedSplatRenderer.preparePick(splat, pickOpIndex, false, footprint, minAlpha);
 
         // Render ID picking pass
         const emptyMap = new Map();

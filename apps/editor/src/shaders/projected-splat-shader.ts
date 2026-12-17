@@ -256,6 +256,9 @@ uniform ringMask: u32;
 uniform ringsBase: u32;
 uniform ringsCount: u32;
 uniform pickMode: i32;
+// id picks skip fragments whose alpha at the pixel is below this (0 = every
+// fragment of the footprint, however faint); set by the object-click tool only
+uniform pickMinAlpha: f32;
 uniform cameraParams: vec4f;
 uniform visibleOnly: u32;
 
@@ -317,6 +320,9 @@ fn fragmentMain(input: FragmentInput) -> FragmentOutput {
             let weight = min(opacity, 1.0);
             output.color = vec4f(depth * weight, 0.0, 0.0, weight);
         } else {
+            if (uniform.pickMinAlpha > 0.0 && splatAlpha(radius, opacity) < uniform.pickMinAlpha) {
+                discard;
+            }
             let id = gaussianId;
             output.color = vec4f(vec4u(id, id >> 8u, id >> 16u, id >> 24u) & vec4u(255u)) / 255.0;
         }

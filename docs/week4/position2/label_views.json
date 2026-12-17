@@ -1,0 +1,340 @@
+{
+  "date": "2026-12-14T20:39:21.710Z",
+  "scene": "lerf-mask-ramen",
+  "labels": "object_id.npy",
+  "labelMethod": "gaussian-grouping",
+  "machine": {
+    "cpu": "Intel(R) Core(TM) Ultra 7 270K Plus",
+    "platform": "Windows_NT 10.0.26300",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "gpu": {
+      "vendor": "nvidia",
+      "architecture": "blackwell"
+    }
+  },
+  "poses": {
+    "closeup": {
+      "position": [
+        -2.0235,
+        -0.3782,
+        2.1452
+      ],
+      "target": [
+        0.445,
+        -1.675,
+        2.0547
+      ],
+      "fov": 85
+    },
+    "overview": {
+      "position": [
+        -2.6736447784253263,
+        0.39988000000000024,
+        -0.3731307078543271
+      ],
+      "target": [
+        0.445,
+        -1.675,
+        2.0547
+      ],
+      "fov": 85
+    },
+    "side": {
+      "position": [
+        -0.2719220832233354,
+        0.010840000000000183,
+        5.184854333509246
+      ],
+      "target": [
+        0.445,
+        -1.675,
+        2.0547
+      ],
+      "fov": 85
+    }
+  },
+  "modes": [
+    "off",
+    "objects",
+    "boundary",
+    "unknown"
+  ],
+  "stats": {
+    "off": {
+      "mode": "off",
+      "background": 1202920,
+      "unknown": 0,
+      "objects": 63202,
+      "boundary": 0,
+      "boundaryState": "none",
+      "boundaryCell": null,
+      "boundaryMs": null
+    },
+    "objects": {
+      "mode": "objects",
+      "background": 1202920,
+      "unknown": 0,
+      "objects": 63202,
+      "boundary": 0,
+      "boundaryState": "none",
+      "boundaryCell": null,
+      "boundaryMs": null
+    },
+    "boundary": {
+      "mode": "boundary",
+      "background": 1202920,
+      "unknown": 0,
+      "objects": 63202,
+      "boundary": 57058,
+      "boundaryState": "done",
+      "boundaryCell": 0.019275660085961713,
+      "boundaryMs": 1613.3999999761581
+    },
+    "unknown": {
+      "mode": "unknown",
+      "background": 1202920,
+      "unknown": 0,
+      "objects": 63202,
+      "boundary": 57058,
+      "boundaryState": "done",
+      "boundaryCell": 0.019275660085961713,
+      "boundaryMs": 1613.3999999761581
+    }
+  },
+  "frames": {
+    "off": {
+      "mean": 2.9299999999999877,
+      "p95": 5
+    },
+    "objects": {
+      "mean": 2.9308333333333394,
+      "p95": 5
+    },
+    "boundary": {
+      "mean": 2.9166666666666665,
+      "p95": 5
+    },
+    "off_again": {
+      "mean": 2.9308333333333394,
+      "p95": 5
+    }
+  },
+  "restoredNormal": {
+    "control": {
+      "pixels": 148480,
+      "differing": 1472,
+      "maxDelta": 13
+    },
+    "afterCycling": {
+      "pixels": 148480,
+      "differing": 1189,
+      "maxDelta": 13
+    }
+  },
+  "clickReplay": {
+    "clicks": 20,
+    "identical": 20,
+    "rows": [
+      {
+        "n": 1,
+        "pose": "closeup",
+        "x": 819,
+        "y": 491,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 2,
+        "pose": "closeup",
+        "x": 789,
+        "y": 519,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 3,
+        "pose": "closeup",
+        "x": 757,
+        "y": 545,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 4,
+        "pose": "closeup",
+        "x": 858,
+        "y": 502,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 5,
+        "pose": "closeup",
+        "x": 726,
+        "y": 572,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 6,
+        "pose": "closeup",
+        "x": 489,
+        "y": 583,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 7,
+        "pose": "closeup",
+        "x": 819,
+        "y": 451,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 8,
+        "pose": "closeup",
+        "x": 828,
+        "y": 530,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 9,
+        "pose": "closeup",
+        "x": 529,
+        "y": 491,
+        "off": 0,
+        "objects": 0,
+        "unknown": 0,
+        "same": true
+      },
+      {
+        "n": 10,
+        "pose": "closeup",
+        "x": 926,
+        "y": 548,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 11,
+        "pose": "overview",
+        "x": 838,
+        "y": 423,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 12,
+        "pose": "overview",
+        "x": 676,
+        "y": 512,
+        "off": 0,
+        "objects": 0,
+        "unknown": 0,
+        "same": true
+      },
+      {
+        "n": 13,
+        "pose": "overview",
+        "x": 533,
+        "y": 508,
+        "off": 0,
+        "objects": 0,
+        "unknown": 0,
+        "same": true
+      },
+      {
+        "n": 14,
+        "pose": "overview",
+        "x": 842,
+        "y": 362,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 15,
+        "pose": "overview",
+        "x": 572,
+        "y": 520,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 16,
+        "pose": "overview",
+        "x": 841,
+        "y": 322,
+        "off": 0,
+        "objects": 0,
+        "unknown": 0,
+        "same": true
+      },
+      {
+        "n": 17,
+        "pose": "overview",
+        "x": 783,
+        "y": 243,
+        "off": 0,
+        "objects": 0,
+        "unknown": 0,
+        "same": true
+      },
+      {
+        "n": 18,
+        "pose": "overview",
+        "x": 506,
+        "y": 412,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 19,
+        "pose": "overview",
+        "x": 866,
+        "y": 394,
+        "off": 63202,
+        "objects": 63202,
+        "unknown": 63202,
+        "same": true
+      },
+      {
+        "n": 20,
+        "pose": "overview",
+        "x": 511,
+        "y": 452,
+        "off": 0,
+        "objects": 0,
+        "unknown": 0,
+        "same": true
+      }
+    ]
+  }
+}
